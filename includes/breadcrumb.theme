@@ -141,7 +141,7 @@ function _gin_get_route_entity_operation_label(string $route_name, EntityInterfa
   }
 
   if ($entity_type->id() === 'user') {
-    $type_label = 'account';
+    $type_label = t('account');
   }
 
   $operation_labels = [
