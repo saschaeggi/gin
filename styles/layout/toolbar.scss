@@ -613,7 +613,16 @@ a.toolbar-menu__trigger,
         background: var(--gin-color-primary-light);
         border-radius: var(--gin-border-m);
       }
-
+    }
+  }
+  
+  &:hover > .toolbar-icon,
+  &:hover > .toolbar-box > a.toolbar-icon,
+  > .toolbar-icon,
+  &.menu-item--active-trail > .toolbar-icon,
+  &.menu-item--active-trail:hover > .toolbar-icon,
+  &.menu-item--active-trail > .toolbar-box > a.toolbar-icon {
+    @include mq(medium) {
       &:focus {
         background: transparent;
 
