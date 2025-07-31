@@ -301,7 +301,11 @@
     closeFlyout();
     closeTooltip();
     const hoveredEl = e.target; // This is the <li> that was hovered over.
-    const clonedTooltip = hoveredEl.querySelector('.toolbar-link > span').cloneNode(true); // Tooltip clone.
+    const tooltipEl = hoveredEl.querySelector('.toolbar-link > span');
+    if (!tooltipEl) {
+      return;
+    }
+    const clonedTooltip = tooltipEl.cloneNode(true); // Tooltip clone.
     // Add a class to easily remove flyout in closeTooltip().
     // Append the cloned tooltip to the body to fix overflow issues with
     // vertical scrolling on the collapsed sidebar.
