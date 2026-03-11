@@ -18,12 +18,27 @@
       if (actionButtons.length > 0) {
         const formId = form.getAttribute("id");
         once("ginSyncActionButtons-" + formId, actionButtons).forEach((el => {
+          if (!el.dataset.drupalSelector && el.classList.contains("dropbutton-wrapper")) return void this.syncDropbuttonActions(newParent, el, formId);
           const formElement = el.dataset.drupalSelector, buttonDrupalDataSelector = el.getAttribute("data-drupal-selector"), buttonSelector = newParent.querySelector(`[data-drupal-selector="gin-sticky-${formElement}"]`);
           buttonSelector && (buttonSelector.removeEventListener("click", this.actionButtonEventListener), 
           buttonSelector.setAttribute("form", formId), buttonSelector.setAttribute("data-gin-sticky-form-selector", buttonDrupalDataSelector), 
           buttonSelector.addEventListener("click", this.actionButtonEventListener));
         }));
       }
+    },
+    syncDropbuttonActions: function(newParent, dropbuttonWrapper, formId) {
+      const innerList = dropbuttonWrapper.querySelector("[data-drupal-selector]");
+      if (!innerList) return;
+      const formElement = innerList.dataset.drupalSelector, stickyList = newParent.querySelector(`[data-drupal-selector="gin-sticky-${formElement}"]`);
+      if (!stickyList) return;
+      const realSubmits = dropbuttonWrapper.querySelectorAll('.dropbutton__item:not(.dropbutton-toggle) input[type="submit"]');
+      stickyList.querySelectorAll('.dropbutton__item:not(.dropbutton-toggle) input[type="submit"]').forEach(((stickyBtn, i) => {
+        const realBtn = realSubmits[i];
+        realBtn && (stickyBtn.setAttribute("form", formId), stickyBtn.addEventListener("click", (e => {
+          e.preventDefault(), once.filter("drupal-ajax", realBtn).length && realBtn.dispatchEvent(new Event("mousedown")), 
+          realBtn.click();
+        })));
+      }));
     },
     actionButtonEventListener: function(e) {
       const stickyButton = e.currentTarget, buttonDrupalDataSelector = stickyButton.getAttribute("data-gin-sticky-form-selector"), formId = stickyButton.getAttribute("form"), button = document.querySelector(`#${formId} [data-drupal-selector="${buttonDrupalDataSelector}"]`);

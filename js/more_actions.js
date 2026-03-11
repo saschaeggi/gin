@@ -44,6 +44,13 @@
       if (actionButtons.length > 0) {
         const formId = form.getAttribute('id');
         once('ginSyncActionButtons-' + formId, actionButtons).forEach((el) => {
+          // Handle dropbutton wrappers (e.g. Workbench Moderation): the
+          // data-drupal-selector lives on the inner <ul>, not the wrapper <div>.
+          if (!el.dataset.drupalSelector && el.classList.contains('dropbutton-wrapper')) {
+            this.syncDropbuttonActions(newParent, el, formId);
+            return;
+          }
+
           const formElement = el.dataset.drupalSelector;
           const buttonDrupalDataSelector = el.getAttribute('data-drupal-selector');
           const buttonSelector = newParent.querySelector(`[data-drupal-selector="gin-sticky-${formElement}"]`);
@@ -61,6 +68,38 @@
           }
         });
       }
+    },
+
+    syncDropbuttonActions: function (newParent, dropbuttonWrapper, formId) {
+      // Find the inner element with data-drupal-selector (the <ul>).
+      const innerList = dropbuttonWrapper.querySelector('[data-drupal-selector]');
+      if (!innerList) {
+        return;
+      }
+
+      const formElement = innerList.dataset.drupalSelector;
+      const stickyList = newParent.querySelector(`[data-drupal-selector="gin-sticky-${formElement}"]`);
+      if (!stickyList) {
+        return;
+      }
+
+      // Match each sticky submit button to its real counterpart by DOM order.
+      const realSubmits = dropbuttonWrapper.querySelectorAll('.dropbutton__item:not(.dropbutton-toggle) input[type="submit"]');
+      const stickySubmits = stickyList.querySelectorAll('.dropbutton__item:not(.dropbutton-toggle) input[type="submit"]');
+
+      stickySubmits.forEach((stickyBtn, i) => {
+        const realBtn = realSubmits[i];
+        if (!realBtn) {
+          return;
+        }
+        stickyBtn.setAttribute('form', formId);
+        stickyBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          // Additionally trigger mouse down event in case of AJAX.
+          once.filter('drupal-ajax', realBtn).length && realBtn.dispatchEvent(new Event('mousedown'));
+          realBtn.click();
+        });
+      });
     },
 
     actionButtonEventListener: function (e) {
