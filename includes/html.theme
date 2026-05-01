@@ -5,6 +5,7 @@
  * html.theme
  */
 
+use Drupal\Core\Installer\InstallerKernel;
 use Drupal\gin\GinContentFormHelper;
 use Drupal\gin\GinNavigation;
 use Drupal\gin\GinSettings;
@@ -13,6 +14,9 @@ use Drupal\gin\GinSettings;
  * Implements hook_preprocess_HOOK() for html.
  */
 function gin_preprocess_html(&$variables) {
+  if (InstallerKernel::installationAttempted()) {
+    return;
+  }
   // Are we relevant?
   $gin_activated = _gin_is_active();
 

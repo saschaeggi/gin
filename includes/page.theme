@@ -11,6 +11,23 @@ use Drupal\gin\GinSettings;
 use Drupal\node\Entity\Node;
 
 /**
+ * Implements hook_preprocess_HOOK() for install_page.
+ */
+function gin_preprocess_install_page(&$variables): void {
+  // Declare some reasonable drupal settings defaults for the installation page.
+  $variables['#attached']['drupalSettings']['gin']['darkmode'] = FALSE;
+  $variables['#attached']['drupalSettings']['gin']['darkmode_class'] = 'gin--dark-mode';
+  $variables['#attached']['drupalSettings']['gin']['preset_accent_color'] = 'blue';
+  $variables['#attached']['drupalSettings']['gin']['accent_color'] = NULL;
+  $variables['#attached']['drupalSettings']['gin']['preset_focus_color'] = 'gin';
+  $variables['#attached']['drupalSettings']['gin']['focus_color'] = NULL;
+  $variables['#attached']['drupalSettings']['gin']['highcontrastmode'] = FALSE;
+  $variables['#attached']['drupalSettings']['gin']['highcontrastmode_class'] = 'gin--high-contrast-mode';
+  $variables['#attached']['drupalSettings']['gin']['toolbar_variant'] = 'new';
+  $variables['#attached']['drupalSettings']['gin']['show_user_theme_settings'] = FALSE;
+}
+
+/**
  * Implements hook_preprocess_HOOK() for page.
  */
 function gin_preprocess_page(&$variables) {
