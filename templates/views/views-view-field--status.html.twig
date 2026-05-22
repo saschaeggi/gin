@@ -21,7 +21,7 @@
  */
 #}
 {% set entity = row._entity %}
-{% if entity.hasTranslation(row.node_field_data_langcode) %}
+{% if row.node_field_data_langcode is not null and entity.hasTranslation(row.node_field_data_langcode) %}
   {% set entity = row._entity.getTranslation(row.node_field_data_langcode) %}
 {% endif %}
 
