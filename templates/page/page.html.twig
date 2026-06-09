@@ -47,9 +47,6 @@
     <div class="layout-container region-sticky__items">
       <div class="region-sticky__items__inner">
         {{ page.header[page_title_block] }}
-        {% if not active_core_navigation %}
-          {{ page.content[local_actions_block] }}
-        {% endif %}
         {{ gin_form_actions }}
       </div>
     </div>
