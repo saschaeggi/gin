@@ -1155,12 +1155,6 @@ button.link:active,
   margin-block: 0;
 }
 
-:where(*) .views-display-top .dropbutton-wrapper,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .views-display-top .dropbutton-wrapper {
-  inset-block-start: 20px;
-  inset-inline-end: var(--gin-spacing-l);
-}
-
 :where(*) #edit-displays .views-display-top,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) #edit-displays .views-display-top {
   border-end-start-radius: 0;
@@ -1347,12 +1341,6 @@ button.link:active,
 :where(*) .views-ui-display-tab-bucket .views-display-setting:nth-of-type(even),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .views-ui-display-tab-bucket .views-display-setting:nth-of-type(even) {
   background-color: transparent;
-}
-
-:where(*) .views-ui-display-tab-bucket .dropbutton-wrapper,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .views-ui-display-tab-bucket .dropbutton-wrapper {
-  inset-block-start: 14px;
-  inset-inline-end: var(--gin-spacing-m);
 }
 
 :where(*) .views-ui-display-tab-bucket.pager,
@@ -3223,7 +3211,6 @@ button.link:active,
 
 :where(*) .dropbutton-wrapper,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton-wrapper {
-  position: relative;
   box-shadow: none;
 }
 

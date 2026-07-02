@@ -192,10 +192,6 @@
     margin-block: 0;
   }
 
-  .dropbutton-wrapper {
-    inset-block-start: 20px;
-    inset-inline-end: var(--gin-spacing-l);
-  }
 }
 
 #edit-displays {
@@ -348,11 +344,6 @@
 
   .views-display-setting:nth-of-type(even) {
     background-color: transparent;
-  }
-
-  .dropbutton-wrapper {
-    inset-block-start: 14px;
-    inset-inline-end: var(--gin-spacing-m);
   }
 
   &.pager {
