@@ -123,6 +123,7 @@
 
   & &__preview {
     position: relative;
+    min-height: 0;
     padding-block-end: 100%;
     border: 1px solid var(--gin-border-color);
     border-radius: var(--gin-border-xl);
