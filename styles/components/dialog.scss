@@ -116,6 +116,7 @@
   .ui-widget-content.ui-dialog-buttonpane,
   [data-drupal-selector*="-remove-form"] {
     .button.button--danger {
+      color: var(--gin-color-button-text);
       border-color: var(--gin-color-danger) !important;
       background-color: var(--gin-color-danger) !important;
     }
