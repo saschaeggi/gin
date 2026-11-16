@@ -262,7 +262,7 @@ class GinNavigation implements ContainerInjectionInterface {
 
     return [
       '#theme' => 'menu_region__middle',
-      '#items' => $create_items,
+      '#items' => $this->addOriginalLinks($create_items, 'create'),
       '#menu_name' => 'create',
       '#title' => $this->t('Create Navigation'),
     ];
@@ -320,7 +320,7 @@ class GinNavigation implements ContainerInjectionInterface {
 
     return [
       '#theme' => 'menu_region__middle',
-      '#items' => $create_content_items,
+      '#items' => $this->addOriginalLinks($create_content_items, 'content'),
       '#menu_name' => 'content',
       '#title' => $this->t('Content Navigation'),
     ];
@@ -396,6 +396,39 @@ class GinNavigation implements ContainerInjectionInterface {
     }
 
     return $paths;
+  }
+
+  /**
+   * Adds an 'original_link' to generated navigation items.
+   *
+   * Items rendered through 'menu_region__middle' are passed to every
+   * hook_preprocess_menu() implementation, which may expect the
+   * 'original_link' key that core's menu tree items always provide.
+   *
+   * @param array $items
+   *   The generated navigation items, keyed by item key.
+   * @param string $menu_name
+   *   The navigation menu name.
+   * @param string $prefix
+   *   (optional) The plugin ID prefix, used for nested items.
+   *
+   * @return array
+   *   The items, with an 'original_link' added where it was missing.
+   */
+  protected function addOriginalLinks(array $items, string $menu_name, string $prefix = ''): array {
+    $prefix = $prefix ?: 'gin.navigation.' . $menu_name;
+    foreach ($items as $key => &$item) {
+      $id = $prefix . '.' . $key;
+      if (!isset($item['original_link'])) {
+        $item['original_link'] = GinNavigationLink::createFromItem($id, $menu_name, $item['title'] ?? '', $item['url'] ?? NULL);
+      }
+      if (!empty($item['below'])) {
+        $item['below'] = $this->addOriginalLinks($item['below'], $menu_name, $id);
+      }
+    }
+    unset($item);
+
+    return $items;
   }
 
   /**
