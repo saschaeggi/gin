@@ -134,6 +134,14 @@
 
   .ck-source-editing-area {
     overflow: inherit;
+
+    // Drupal caps the area at the viewport and scrolls the textarea, so cap
+    // the hidden copy of the source that sizes the area too; otherwise it
+    // spills out below the editor as blank page.
+    &::after {
+      max-height: inherit;
+      overflow: hidden;
+    }
   }
 
   textarea {
