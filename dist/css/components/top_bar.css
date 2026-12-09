@@ -49,6 +49,26 @@
   gap: var(--gin-spacing-xs);
 }
 
+@media (max-width: 63.99em) {
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .top-bar__content {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--gin-spacing-xs);
+  }
+
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .top-bar__context {
+    flex-wrap: nowrap;
+  }
+
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .top-bar__title {
+    --toolbar--title-max-width: 100%;
+    min-width: 0;
+  }
+
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .top-bar__actions {
+    grid-column: 1/-1;
+  }
+}
+
 :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .top-bar__actions,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .local-actions {
   display: flex;

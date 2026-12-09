@@ -47,6 +47,28 @@ $topbar: 54px;
       gap: var(--gin-spacing-xs);
     }
 
+    // Form actions don't fit next to the title on narrow screens, so they get
+    // their own row. The title truncates instead of pushing the page wider.
+    @include mq($to: large) {
+      .top-bar__content {
+        grid-template-columns: auto minmax(0, 1fr);
+        row-gap: var(--gin-spacing-xs);
+      }
+
+      .top-bar__context {
+        flex-wrap: nowrap;
+      }
+
+      .top-bar__title {
+        --toolbar--title-max-width: 100%;
+        min-width: 0;
+      }
+
+      .top-bar__actions {
+        grid-column: 1 / -1;
+      }
+    }
+
     .top-bar__actions,
     .local-actions {
       display: flex;
