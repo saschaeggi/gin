@@ -134,6 +134,22 @@
         background-color: var(--gin-color-info-light);
       }
     }
+
+    table {
+      tr {
+        border-block-start: 1px solid var(--gin-color-info-light);
+        border-block-end: 1px solid var(--gin-color-info-light);
+      }
+
+      th {
+        background: var(--gin-color-info-light);
+        color: var(--gin-bg-info);
+      }
+
+      td {
+        color: var(--gin-color-info-light);
+      }
+    }
   }
 
   &.messages--status {
@@ -155,6 +171,21 @@
       }
     }
 
+    table {
+      tr {
+        border-block-start: 1px solid var(--gin-color-green-light);
+        border-block-end: 1px solid var(--gin-color-green-light);
+      }
+
+      th {
+        background: var(--gin-color-green-light);
+        color: var(--gin-bg-green);
+      }
+
+      td {
+        color: var(--gin-color-green-light);
+      }
+    }
   }
 
   &.messages--warning {
@@ -175,6 +206,22 @@
         background-color: var(--gin-color-warning-light);
       }
     }
+
+    table {
+      tr {
+        border-block-start: 1px solid var(--gin-color-warning-light);
+        border-block-end: 1px solid var(--gin-color-warning-light);
+      }
+
+      th {
+        background: var(--gin-color-warning-light);
+        color: var(--gin-bg-warning);
+      }
+
+      td {
+        color: var(--gin-color-warning-light);
+      }
+    }
   }
 
   &--error {
@@ -193,6 +240,22 @@
     .button--dismiss {
       .icon-close:link {
         background-color: var(--gin-color-danger-light);
+      }
+    }
+
+    table {
+      tr {
+        border-block-start: 1px solid var(--gin-color-danger-light);
+        border-block-end: 1px solid var(--gin-color-danger-light);
+      }
+
+      th {
+        background: var(--gin-color-danger-light);
+        color: var(--gin-bg-danger);
+      }
+
+      td {
+        color: var(--gin-color-danger-light);
       }
     }
   }

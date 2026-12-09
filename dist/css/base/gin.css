@@ -4200,6 +4200,23 @@ button.link:active,
   background-color: var(--gin-color-info-light);
 }
 
+:where(*) .messages.messages--info table tr,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--info table tr {
+  border-block-start: 1px solid var(--gin-color-info-light);
+  border-block-end: 1px solid var(--gin-color-info-light);
+}
+
+:where(*) .messages.messages--info table th,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--info table th {
+  background: var(--gin-color-info-light);
+  color: var(--gin-bg-info);
+}
+
+:where(*) .messages.messages--info table td,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--info table td {
+  color: var(--gin-color-info-light);
+}
+
 :where(*) .messages.messages--status,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--status {
   color: var(--gin-color-green-light);
@@ -4220,6 +4237,23 @@ button.link:active,
 :where(*) .messages.messages--status .button--dismiss .icon-close:link,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--status .button--dismiss .icon-close:link {
   background-color: var(--gin-color-green-light);
+}
+
+:where(*) .messages.messages--status table tr,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--status table tr {
+  border-block-start: 1px solid var(--gin-color-green-light);
+  border-block-end: 1px solid var(--gin-color-green-light);
+}
+
+:where(*) .messages.messages--status table th,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--status table th {
+  background: var(--gin-color-green-light);
+  color: var(--gin-bg-green);
+}
+
+:where(*) .messages.messages--status table td,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--status table td {
+  color: var(--gin-color-green-light);
 }
 
 :where(*) .messages.messages--warning,
@@ -4244,6 +4278,23 @@ button.link:active,
   background-color: var(--gin-color-warning-light);
 }
 
+:where(*) .messages.messages--warning table tr,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--warning table tr {
+  border-block-start: 1px solid var(--gin-color-warning-light);
+  border-block-end: 1px solid var(--gin-color-warning-light);
+}
+
+:where(*) .messages.messages--warning table th,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--warning table th {
+  background: var(--gin-color-warning-light);
+  color: var(--gin-bg-warning);
+}
+
+:where(*) .messages.messages--warning table td,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages.messages--warning table td {
+  color: var(--gin-color-warning-light);
+}
+
 :where(*) .messages--error,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages--error {
   color: var(--gin-color-danger-light);
@@ -4264,6 +4315,23 @@ button.link:active,
 :where(*) .messages--error .button--dismiss .icon-close:link,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages--error .button--dismiss .icon-close:link {
   background-color: var(--gin-color-danger-light);
+}
+
+:where(*) .messages--error table tr,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages--error table tr {
+  border-block-start: 1px solid var(--gin-color-danger-light);
+  border-block-end: 1px solid var(--gin-color-danger-light);
+}
+
+:where(*) .messages--error table th,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages--error table th {
+  background: var(--gin-color-danger-light);
+  color: var(--gin-bg-danger);
+}
+
+:where(*) .messages--error table td,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .messages--error table td {
+  color: var(--gin-color-danger-light);
 }
 
 :where(*) .draggable.field-plugin-settings-editing, :where(*) .draggable.drag-previous.field-plugin-settings-editing,
