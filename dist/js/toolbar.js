@@ -25,8 +25,13 @@
     },
     initDisplace: () => {
       const toolbar = document.querySelector("#gin-toolbar-bar .toolbar-menu-administration");
-      toolbar && ("vertical" === toolbarVariant ? toolbar.setAttribute("data-offset-left", "") : toolbar.setAttribute("data-offset-top", ""), 
-      Drupal.displace(!0));
+      if (toolbar) {
+        if ("vertical" === toolbarVariant) {
+          const edge = "rtl" === document.documentElement.dir ? "right" : "left";
+          toolbar.setAttribute(`data-offset-${edge}`, "");
+        } else toolbar.setAttribute("data-offset-top", "");
+        Drupal.displace(!0);
+      }
     },
     toggleToolbar: function() {
       const toolbarTrigger = document.querySelector(".toolbar-menu__trigger");
