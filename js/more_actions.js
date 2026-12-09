@@ -125,10 +125,11 @@
         newParent.querySelector(focusableElements).focus();
 
         // Add temporary element to handle moving focus back to end of form.
-        const markup = '<a href="#" class="visually-hidden" role="button" gin-move-focus-to-end-of-form>Moves focus back to form</a>';
+        const markup = '<a href="#" class="visually-hidden" role="button" gin-move-focus-to-end-of-form></a>';
         let element = document.createElement('div');
         element.style.display = 'contents';
         element.innerHTML = markup;
+        element.querySelector('[gin-move-focus-to-end-of-form]').textContent = Drupal.t('Moves focus back to form');
         newParent.appendChild(element);
 
         document.querySelector('[gin-move-focus-to-end-of-form]').addEventListener('focus', eof => {
