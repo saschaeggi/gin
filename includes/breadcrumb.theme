@@ -64,7 +64,7 @@ function gin_preprocess_breadcrumb(&$variables) {
         $variables['breadcrumb'][$key]['attributes']['data'] = 'data-gin-toolbar-escape-admin';
       }
     }
-    elseif (isset($url) && $item['url'] === $url->setAbsolute(FALSE)->toString()) {
+    elseif (isset($url, $item['url']) && $item['url'] === $url->setAbsolute(FALSE)->toString()) {
       // Remove as we already have the back to site link set.
       unset($variables['breadcrumb'][$key]);
     }
