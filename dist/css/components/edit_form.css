@@ -298,3 +298,7 @@
   padding-block: var(--gin-spacing-s);
 }
 
+.gin--edit-form:not(:has(.layout-region-node-secondary)) {
+  --gin-sidebar-offset: 0px;
+}
+

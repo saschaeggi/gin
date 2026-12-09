@@ -297,3 +297,9 @@
     padding-block: var(--gin-spacing-s);
   }
 }
+
+// Don't reserve space for the sidebar when it isn't rendered,
+// e.g. because it has no visible content (#3312664).
+.gin--edit-form:not(:has(.layout-region-node-secondary)) {
+  --gin-sidebar-offset: 0px;
+}

@@ -263,6 +263,16 @@ class GinContentFormHelper implements ContainerInjectionInterface {
       return $form;
     }
 
+    // Hide the sidebar and its toggle when nothing visible ends up in it,
+    // e.g. forms added via hook_gin_content_form_routes() or users without
+    // access to any of the sidebar fields.
+    if (isset($form['advanced']) && !self::sidebarHasVisibleContent($form)) {
+      $form['#gin_sidebar_empty'] = TRUE;
+      $form['advanced']['#access'] = FALSE;
+      $form['gin_sidebar']['#access'] = FALSE;
+      unset($form['gin_sticky_actions']['gin_sidebar_toggle'], $form['gin_sidebar_overlay']);
+    }
+
     // Allowlist for visible actions.
     $includes = ['save', 'submit', 'preview'];
 
@@ -316,6 +326,47 @@ class GinContentFormHelper implements ContainerInjectionInterface {
     unset($form['gin_sticky_actions']);
 
     return $form;
+  }
+
+  /**
+   * Checks whether the content form sidebar has any visible content.
+   *
+   * Elements are placed into the sidebar with #group, either directly into
+   * 'advanced' or via groups nested in it (e.g. 'meta' or
+   * 'revision_information'). Gin's own wrappers don't count as content.
+   *
+   * @param array $form
+   *   The built form.
+   *
+   * @return bool
+   *   TRUE if at least one visible element is rendered in the sidebar.
+   */
+  protected static function sidebarHasVisibleContent(array $form): bool {
+    $wrappers = ['meta', 'revision_information'];
+    foreach (Element::children($form) as $key) {
+      if ($key === 'advanced' || $key === 'gin_sidebar') {
+        continue;
+      }
+      $element = $form[$key];
+      if (!is_array($element) || !Element::isVisibleElement($element)) {
+        continue;
+      }
+      // Follow the #group chain to see whether it ends in the sidebar.
+      $group = $element['#group'] ?? NULL;
+      $depth = 0;
+      while ($group && $group !== 'advanced' && $depth++ < 10) {
+        $group = $form[$group]['#group'] ?? NULL;
+      }
+      if ($group !== 'advanced') {
+        continue;
+      }
+      // Wrappers only count if they have visible children of their own.
+      if (in_array($key, $wrappers, TRUE) && !Element::getVisibleChildren($element)) {
+        continue;
+      }
+      return TRUE;
+    }
+    return FALSE;
   }
 
   /**
