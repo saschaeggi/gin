@@ -268,8 +268,12 @@ html:not(.admin-toolbar-expanded) {
 
     & > .toolbar-link span,
     & > .toolbar-menu__item--has-dropdown > button {
-      display: none;
-      opacity: 0;
+      position: absolute;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      width: 1px;
+      height: 1px;
+      word-wrap: normal;
     }
 
     & > .toolbar-menu__submenu {

@@ -43,6 +43,11 @@
 
 :where(*) .toolbar-menu__item--level-1:not(.toolbar-menu__item--has-dropdown):is(html:not(.admin-toolbar-expanded) *) .toolbar-link span,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .toolbar-menu__item--level-1:not(.toolbar-menu__item--has-dropdown):is(html:not(.admin-toolbar-expanded) *) .toolbar-link span {
-  display: none;
+  position: absolute;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  width: 1px;
+  height: 1px;
+  word-wrap: normal;
 }
 
