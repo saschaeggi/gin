@@ -6,8 +6,10 @@
   }, Drupal.ginTableHeader = {
     init: function(context) {
       once("ginTableHeaderSticky", "table.position-sticky, table.sticky-header", context).forEach((el => {
-        this.updateTableHeader(el), this.showTableHeaderOnInit(), new ResizeObserver((() => {
-          Drupal.debounce(this.updateTableHeader(el), 150);
+        this.updateTableHeader(el), this.showTableHeaderOnInit();
+        const debouncedUpdate = Drupal.debounce((() => this.updateTableHeader(el)), 150);
+        new ResizeObserver((() => {
+          debouncedUpdate();
         })).observe(el), document.querySelectorAll('.gin--sticky-bulk-select > input[type="checkbox"]').forEach((checkbox => {
           checkbox.addEventListener("click", (event => {
             event.stopImmediatePropagation(), event.checked = !event.checked, document.querySelector(".gin-table-scroll-wrapper table.sticky-enabled thead .select-all > input, .gin-table-scroll-wrapper table.sticky-header thead .select-all > input").click();

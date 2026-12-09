@@ -13,8 +13,9 @@
         this.showTableHeaderOnInit();
 
         // Resize observer.
+        const debouncedUpdate = Drupal.debounce(() => this.updateTableHeader(el), 150);
         const resizeHandler = new ResizeObserver(() => {
-          Drupal.debounce(this.updateTableHeader(el), 150);
+          debouncedUpdate();
         });
         resizeHandler.observe(el);
 
