@@ -22,9 +22,9 @@
       extra_classes: 'top-bar__burger',
     } only %}
     <div class="top-bar__tools">
-      {% if gin_breadcrumbs %}
+      {%- if gin_breadcrumbs -%}
         {{ gin_breadcrumbs }}
-      {% endif %}
+      {%- endif -%}
 
       {% if local_tasks %}
         {{ local_tasks }}
@@ -36,15 +36,15 @@
       {{- context -}}
     </div>
     <div class="top-bar__actions">
-      {% if gin_local_actions %}
+      {%- if gin_local_actions -%}
         <ul class="local-actions">
           {{ gin_local_actions }}
         </ul>
-      {% endif %}
+      {%- endif -%}
 
-      {% if gin_form_actions %}
+      {%- if gin_form_actions -%}
         {{ gin_form_actions }}
-      {% endif %}
+      {%- endif -%}
 
       {{- actions -}}
     </div>
