@@ -8,18 +8,20 @@
             return;
           }
           elem.dataset.formDescriptionToggleAttached = true;
-          const a11yLabel = 'help-icon-label--' + Math.floor(Math.random() * 10000);
-          elem.setAttribute('id', a11yLabel);
           elem.setAttribute('aria-expanded', 'false');
-          elem.setAttribute('aria-controls', 'target');
-          elem
-            .closest('.help-icon__description-container')
-            .querySelectorAll(
-              '.claro-details__description, .fieldset__description, .form-item__description',
-            )
-            .forEach((description) => {
-              description.setAttribute('aria-labelledby', a11yLabel);
-            });
+          const descriptionIds = Array.from(
+            elem
+              .closest('.help-icon__description-container')
+              .querySelectorAll(
+                '.claro-details__description, .fieldset__description, .form-item__description',
+              ),
+          )
+            .slice(0, 2)
+            .map((description) => description.id)
+            .filter(Boolean);
+          if (descriptionIds.length) {
+            elem.setAttribute('aria-controls', descriptionIds.join(' '));
+          }
 
           elem.addEventListener('click', (event) => {
             event.preventDefault();

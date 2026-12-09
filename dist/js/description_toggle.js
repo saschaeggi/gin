@@ -3,12 +3,10 @@
     attach: context => {
       context.querySelectorAll(".help-icon__description-toggle").forEach(((elem, index) => {
         if (elem.dataset.formDescriptionToggleAttached) return;
-        elem.dataset.formDescriptionToggleAttached = !0;
-        const a11yLabel = "help-icon-label--" + Math.floor(1e4 * Math.random());
-        elem.setAttribute("id", a11yLabel), elem.setAttribute("aria-expanded", "false"), 
-        elem.setAttribute("aria-controls", "target"), elem.closest(".help-icon__description-container").querySelectorAll(".claro-details__description, .fieldset__description, .form-item__description").forEach((description => {
-          description.setAttribute("aria-labelledby", a11yLabel);
-        })), elem.addEventListener("click", (event => {
+        elem.dataset.formDescriptionToggleAttached = !0, elem.setAttribute("aria-expanded", "false");
+        const descriptionIds = Array.from(elem.closest(".help-icon__description-container").querySelectorAll(".claro-details__description, .fieldset__description, .form-item__description")).slice(0, 2).map((description => description.id)).filter(Boolean);
+        descriptionIds.length && elem.setAttribute("aria-controls", descriptionIds.join(" ")), 
+        elem.addEventListener("click", (event => {
           event.preventDefault(), event.stopPropagation(), "SUMMARY" === event.currentTarget.parentElement.tagName && !1 === event.currentTarget.parentElement.parentElement.open && (event.currentTarget.parentElement.parentElement.open = !0), 
           event.currentTarget.focus(), event.currentTarget.closest(".help-icon__description-container").querySelectorAll(".claro-details__description, .fieldset__description, .form-item__description").forEach(((description, index) => {
             if (index > 1) return;
