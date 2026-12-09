@@ -106,7 +106,8 @@
     border-radius: var(--gin-border-l);
     box-shadow: var(--gin-shadow-l2);
 
-    .node-form & {
+    .node-form &,
+    .paragraphs-dropbutton-wrapper & {
       inset-inline-start: 0;
       inset-inline-end: auto;
     }

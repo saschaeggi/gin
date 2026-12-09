@@ -3302,8 +3302,9 @@ button.link:active,
   box-shadow: var(--gin-shadow-l2);
 }
 
-.node-form :where(*) .dropbutton .dropbutton__items,
-.node-form :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items {
+.node-form :where(*) .dropbutton .dropbutton__items, .paragraphs-dropbutton-wrapper :where(*) .dropbutton .dropbutton__items,
+.node-form :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items,
+.paragraphs-dropbutton-wrapper :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items {
   inset-inline-start: 0;
   inset-inline-end: auto;
 }
