@@ -41,7 +41,7 @@
       }));
     },
     actionButtonEventListener: function(e) {
-      const stickyButton = e.currentTarget, buttonDrupalDataSelector = stickyButton.getAttribute("data-gin-sticky-form-selector"), formId = stickyButton.getAttribute("form"), button = document.querySelector(`#${formId} [data-drupal-selector="${buttonDrupalDataSelector}"]`);
+      const stickyButton = e.currentTarget, buttonDrupalDataSelector = stickyButton.getAttribute("data-gin-sticky-form-selector"), formId = stickyButton.getAttribute("form"), button = document.querySelector(`#${formId} .gin-sticky-form-actions [data-drupal-selector="${buttonDrupalDataSelector}"]`);
       null !== button && (e.preventDefault(), once.filter("drupal-ajax", button).length && button.dispatchEvent(new Event("mousedown")), 
       button.click());
     },

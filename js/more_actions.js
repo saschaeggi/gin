@@ -106,7 +106,7 @@
       const stickyButton = e.currentTarget;
       const buttonDrupalDataSelector = stickyButton.getAttribute('data-gin-sticky-form-selector');
       const formId = stickyButton.getAttribute('form');
-      const button = document.querySelector(`#${formId} [data-drupal-selector="${buttonDrupalDataSelector}"]`);
+      const button = document.querySelector(`#${formId} .gin-sticky-form-actions [data-drupal-selector="${buttonDrupalDataSelector}"]`);
       if (button === null) {
         return;
       }
