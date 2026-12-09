@@ -127,7 +127,7 @@ $topbar: 54px;
     input[type="submit"],
     .action-link--icon-trash.action-link--danger,
     .button.button--danger,
-    a.button.button--danger,
+    a.button,
     .local-actions__item a {
       font-size: var(--gin-font-size-xs);
       font-weight: var(--gin-font-weight-bold);
@@ -139,8 +139,7 @@ $topbar: 54px;
     }
 
     .action-link--icon-trash.action-link--danger,
-    .button.button--danger,
-    a.button.button--danger {
+    .button.button--danger {
       padding-block: calc(var(--gin-spacing-xs) - 0.5px);
     }
   }

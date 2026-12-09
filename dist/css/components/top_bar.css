@@ -129,7 +129,7 @@
 :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar input[type=submit],
 :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .action-link--icon-trash.action-link--danger,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .button.button--danger,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar a.button.button--danger,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar a.button,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .local-actions__item a {
   font-size: var(--gin-font-size-xs);
   font-weight: var(--gin-font-weight-bold);
@@ -141,8 +141,7 @@
 }
 
 :is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .action-link--icon-trash.action-link--danger,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .button.button--danger,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar a.button.button--danger {
+:is(#extra-specificity-hack, [data-drupal-admin-styles]).gin--navigation-top-bar .button.button--danger {
   padding-block: calc(var(--gin-spacing-xs) - .5px);
 }
 
