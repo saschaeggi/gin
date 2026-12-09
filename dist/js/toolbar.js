@@ -25,7 +25,8 @@
     },
     initDisplace: () => {
       const toolbar = document.querySelector("#gin-toolbar-bar .toolbar-menu-administration");
-      toolbar && ("vertical" === toolbarVariant ? toolbar.setAttribute("data-offset-left", "") : toolbar.setAttribute("data-offset-top", ""));
+      toolbar && ("vertical" === toolbarVariant ? toolbar.setAttribute("data-offset-left", "") : toolbar.setAttribute("data-offset-top", ""), 
+      Drupal.displace(!0));
     },
     toggleToolbar: function() {
       const toolbarTrigger = document.querySelector(".toolbar-menu__trigger");

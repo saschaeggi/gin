@@ -63,6 +63,8 @@
         } else {
           toolbar.setAttribute('data-offset-top', '');
         }
+
+        Drupal.displace(true);
       }
     },
 
