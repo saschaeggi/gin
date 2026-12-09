@@ -1,13 +1,28 @@
+:where(*) .gin-breadcrumb-wrapper,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-breadcrumb-wrapper {
+  min-width: 1px;
+}
+
+:where(*) .gin-breadcrumb-wrapper .breadcrumb__list,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-breadcrumb-wrapper .breadcrumb__list {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline-start: var(--gin-spacing-xxs);
+  margin-inline-start: calc(var(--gin-spacing-xxs) * -1);
+}
+
+:where(*) .gin-breadcrumb-wrapper .breadcrumb__item,
+:where(*) .gin-breadcrumb-wrapper .breadcrumb__link,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-breadcrumb-wrapper .breadcrumb__item,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-breadcrumb-wrapper .breadcrumb__link {
+  display: inline;
+}
+
 :where(*) .gin-breadcrumb,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-breadcrumb {
   padding: 0;
   color: var(--gin-color-text);
   font-size: .79rem;
-}
-
-:where(*) .gin-breadcrumb .gin-breadcrumb-wrapper,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-breadcrumb .gin-breadcrumb-wrapper {
-  min-width: 1px;
 }
 
 :where(*) .gin-breadcrumb .gin-breadcrumb__list,

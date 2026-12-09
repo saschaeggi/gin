@@ -1,13 +1,29 @@
 :where(*),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) {
+  // The breadcrumb nav is rendered inside .gin-breadcrumb-wrapper, not the
+  // other way around, so this needs to target the wrapper directly rather
+  // than nesting it under .gin-breadcrumb.
+  .gin-breadcrumb-wrapper {
+    min-width: 1px; // Fixes ellipsis with flex overfloating issue.
+
+    // "Edit <title>" link on the node canonical route (page.html.twig).
+    .breadcrumb__list {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-inline-start: var(--gin-spacing-xxs); // Room for the focus ring.
+      margin-inline-start: calc(var(--gin-spacing-xxs) * -1);
+    }
+
+    .breadcrumb__item,
+    .breadcrumb__link {
+      display: inline; // Claro's inline-block can't be truncated with an ellipsis.
+    }
+  }
+
   .gin-breadcrumb {
     padding: 0;
     color: var(--gin-color-text);
     font-size: 0.79rem;
-
-    .gin-breadcrumb-wrapper {
-      min-width: 1px; // Fixes ellipsis with flex overfloating issue.
-    }
 
     .gin-breadcrumb__list {
       list-style-type: none;
