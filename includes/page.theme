@@ -142,6 +142,8 @@ function gin_preprocess_page_title(&$variables) {
       if ($node->isDefaultTranslation() && !in_array($matches[0], [
         'entity.node.content_translation_add',
         'entity.node.delete_form',
+        // Revision routes have their own entity and translated page title.
+        'entity.node.revision',
       ])) {
         $variables['title'] = $node->getTitle();
       }
