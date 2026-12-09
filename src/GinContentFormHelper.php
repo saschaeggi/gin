@@ -5,6 +5,7 @@ namespace Drupal\gin;
 use Drupal\Core\Ajax\AjaxHelperTrait;
 use Drupal\Core\DependencyInjection\ClassResolverInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Drupal\Core\Entity\EntityFormInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
@@ -487,6 +488,13 @@ class GinContentFormHelper implements ContainerInjectionInterface {
       ($route_name === 'entity.group_relationship.create_form' && substr($this->routeMatch->getParameter('plugin_id'), 0, 11) === "group_node:")
     ) {
       $is_content_form = TRUE;
+    }
+
+    // On a content form route, only the entity form is the content form, not
+    // other forms on the page, e.g. a block form.
+    // @see https://www.drupal.org/project/gin/issues/3546700
+    if ($is_content_form && $form_state && !$form_state->getFormObject() instanceof EntityFormInterface) {
+      return FALSE;
     }
 
     return $is_content_form;
