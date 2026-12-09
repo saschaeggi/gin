@@ -13,7 +13,7 @@
             localStorage.getItem(storageDesktop) || localStorage.setItem(storageDesktop, "true"), 
             window.innerWidth >= 1024 && ("true" === localStorage.getItem(storageDesktop) ? this.showSidebar() : this.collapseSidebar()), 
             document.addEventListener("keydown", (e => {
-              !0 === e.altKey && "KeyS" === e.code && this.toggleSidebar();
+              e.defaultPrevented || e.target.matches("input, textarea, select") || e.target.isContentEditable || !0 === e.altKey && "KeyS" === e.code && this.toggleSidebar();
             })), new ResizeObserver((entries => {
               for (let entry of entries) Drupal.debounce(this.handleResize(entry.contentRect), 150);
             })).observe(document.querySelector("html")), this.resizeInit();

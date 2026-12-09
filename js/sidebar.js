@@ -39,6 +39,13 @@
         // Show navigation with shortcut:
         // OPTION + S (Mac) / ALT + S (Windows)
         document.addEventListener('keydown', e => {
+          // Skip events already handled, e.g. by an editor that offers its
+          // own shortcut, and while typing: on some keyboard layouts ALT + S
+          // produces a character, e.g. "ś" on Polish layouts.
+          if (e.defaultPrevented || e.target.matches('input, textarea, select') || e.target.isContentEditable) {
+            return;
+          }
+
           if (e.altKey === true && e.code === 'KeyS') {
             this.toggleSidebar();
           }
