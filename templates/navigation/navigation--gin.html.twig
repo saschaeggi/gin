@@ -17,7 +17,7 @@
                 <img alt="{{ 'Home'|t }}" src="{{ file_url(icon_path) }}" loading="eager" />
               </a>
             {% else %}
-              <a href="{{ path('<front>') }}" class="toolbar-link toolbar-link--has-icon toolbar-link--gin-home">
+              <a href="{{ path('<front>') }}" class="toolbar-link toolbar-link--has-icon toolbar-link--gin-home" aria-label="{{ 'Home'|t }}">
                 <span>{{ 'Home'|t }}</span>
               </a>
             {% endif %}
