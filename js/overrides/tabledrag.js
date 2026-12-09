@@ -472,6 +472,7 @@
     $tables.find('.tabledrag-hide').each(function () {
       this.style.display = 'none';
     });
+    $tables.addClass('tabledrag-weights-hidden');
     // Show TableDrag handles.
     $tables.find('.tabledrag-handle').each(function () {
       this.style.display = '';
@@ -493,6 +494,7 @@
     $tables.find('.tabledrag-hide').each(function () {
       this.style.display = '';
     });
+    $tables.removeClass('tabledrag-weights-hidden');
     // Hide TableDrag handles.
     $tables.find('.tabledrag-handle').each(function () {
       this.style.display = 'none';

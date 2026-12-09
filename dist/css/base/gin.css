@@ -1827,14 +1827,6 @@ button.link:active,
   border-end-start-radius: var(--gin-border-m);
 }
 
-:where(*) .field-multiple-table thead:not(:has(th:last-of-type:not([style*="display: none"]))) th:nth-last-of-type(2),
-:where(*) .field-multiple-table thead th:last-of-type:not([style*="display: none"]),
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-multiple-table thead:not(:has(th:last-of-type:not([style*="display: none"]))) th:nth-last-of-type(2),
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-multiple-table thead th:last-of-type:not([style*="display: none"]) {
-  border-start-end-radius: var(--gin-border-m);
-  border-end-end-radius: var(--gin-border-m);
-}
-
 :where(*) .field-multiple-table thead tr,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-multiple-table thead tr {
   border-block-end: 0;
@@ -1852,6 +1844,14 @@ button.link:active,
   color: var(--gin-color-primary-active);
   padding: var(--gin-spacing-xs) 0;
   margin: 0;
+}
+
+:where(*) .field-multiple-table.tabledrag-weights-hidden thead th:nth-last-of-type(2):has(+ .tabledrag-hide),
+:where(*) .field-multiple-table thead th:last-of-type:not([style*="display: none"]),
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-multiple-table.tabledrag-weights-hidden thead th:nth-last-of-type(2):has(+ .tabledrag-hide),
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-multiple-table thead th:last-of-type:not([style*="display: none"]) {
+  border-start-end-radius: var(--gin-border-m);
+  border-end-end-radius: var(--gin-border-m);
 }
 
 :where(*) .field-multiple-table tr .form-item:not(:last-of-type),
