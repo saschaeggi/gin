@@ -102,7 +102,7 @@
     width: 100%;
     padding-block: .3125rem var(--gin-spacing-l);
     padding-inline: var(--gin-spacing-xs);
-    margin-block-end: calc(var(--gin-spacing-xl) * -1);
+    margin-block-end: calc(var(--gin-spacing-l) * -1);
     overflow-x: auto;
 
     .gin--edit-form & {
