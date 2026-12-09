@@ -18,6 +18,19 @@ $html-font-size: 16px;
   @return url(map-get($sprites, $name));
 }
 
+// Preserve HTML context specificity with or without an outer selector.
+@mixin html-context($selector) {
+  @if & {
+    &:is(#{$selector}, #{$selector} *) {
+      @content;
+    }
+  } @else {
+    :is(#{$selector}, #{$selector} *) {
+      @content;
+    }
+  }
+}
+
 @mixin visually-hidden {
   position: absolute !important;
   clip: rect(1px, 1px, 1px, 1px);

@@ -456,7 +456,7 @@ fieldset:not(.fieldgroup) {
   margin-block-start: var(--gin-spacing-xs);
 }
 
-html.js .form-autocomplete {
+.form-autocomplete:is(html.js *) {
   padding-inline-end: 36px;
 }
 
@@ -495,7 +495,7 @@ html.js .form-autocomplete {
 }
 
 // Autocomplete field
-html.js input.form-linkit-autocomplete {
+input.form-linkit-autocomplete:is(html.js *) {
   padding-inline-end: var(--gin-spacing-xl);
   background-position: right 8px center;
 }

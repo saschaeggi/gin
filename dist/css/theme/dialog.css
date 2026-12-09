@@ -797,7 +797,7 @@
   margin-block-start: var(--gin-spacing-xs);
 }
 
-.ui-dialog html.js .form-autocomplete {
+.ui-dialog .form-autocomplete:is(html.js *) {
   padding-inline-end: 36px;
 }
 
@@ -831,15 +831,15 @@
   padding-inline: 0;
 }
 
-.ui-dialog html.js input.form-linkit-autocomplete {
+.ui-dialog input.form-linkit-autocomplete:is(html.js *) {
   padding-inline-end: var(--gin-spacing-xl);
 }
 
-[dir="ltr"] .ui-dialog html.js input.form-linkit-autocomplete {
+[dir="ltr"] .ui-dialog input.form-linkit-autocomplete:is(html.js *) {
   background-position: right 8px center;
 }
 
-[dir="rtl"] .ui-dialog html.js input.form-linkit-autocomplete {
+[dir="rtl"] .ui-dialog input.form-linkit-autocomplete:is(html.js *) {
   background-position: left 8px center;
 }
 

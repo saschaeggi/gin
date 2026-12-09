@@ -361,33 +361,33 @@ button.link:active,
 }
 
 :where(*) .toolbar-tray-open:not(.toolbar-vertical) .layout-container,
-:where(*) body:not(.toolbar-tray-open) .layout-container,
+:where(*) .layout-container:is(body:not(.toolbar-tray-open) *),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .toolbar-tray-open:not(.toolbar-vertical) .layout-container,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) body:not(.toolbar-tray-open) .layout-container {
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .layout-container:is(body:not(.toolbar-tray-open) *) {
   margin-inline: var(--gin-spacing-m);
 }
 
 @media (min-width: 48em) {
   :where(*) .toolbar-tray-open:not(.toolbar-vertical) .layout-container,
-  :where(*) body:not(.toolbar-tray-open) .layout-container,
+  :where(*) .layout-container:is(body:not(.toolbar-tray-open) *),
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .toolbar-tray-open:not(.toolbar-vertical) .layout-container,
-  :is(#extra-specificity-hack, [data-drupal-admin-styles]) body:not(.toolbar-tray-open) .layout-container {
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .layout-container:is(body:not(.toolbar-tray-open) *) {
     margin-inline: var(--gin-spacing-xl);
   }
 }
 
 @media (min-width: 61em) {
   :where(*) .toolbar-tray-open:not(.toolbar-vertical) .layout-container,
-  :where(*) body:not(.toolbar-tray-open) .layout-container,
+  :where(*) .layout-container:is(body:not(.toolbar-tray-open) *),
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .toolbar-tray-open:not(.toolbar-vertical) .layout-container,
-  :is(#extra-specificity-hack, [data-drupal-admin-styles]) body:not(.toolbar-tray-open) .layout-container {
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .layout-container:is(body:not(.toolbar-tray-open) *) {
     margin-inline: min(5vw, var(--gin-spacing-xxl));
   }
 
   :where(*) .toolbar-tray-open:not(.toolbar-vertical) .layout-container .layout-container,
-  :where(*) body:not(.toolbar-tray-open) .layout-container .layout-container,
+  :where(*) .layout-container:is(body:not(.toolbar-tray-open) *) .layout-container,
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .toolbar-tray-open:not(.toolbar-vertical) .layout-container .layout-container,
-  :is(#extra-specificity-hack, [data-drupal-admin-styles]) body:not(.toolbar-tray-open) .layout-container .layout-container {
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .layout-container:is(body:not(.toolbar-tray-open) *) .layout-container {
     margin-inline: 0;
   }
 }
@@ -1746,35 +1746,35 @@ button.link:active,
 }
 
 :where(*) .tablesort--asc,
-:where(*) [dir=rtl] .tablesort--asc,
+:where(*) .tablesort--asc:is([dir=rtl] *),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .tablesort--asc,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) [dir=rtl] .tablesort--asc {
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .tablesort--asc:is([dir=rtl] *) {
   -webkit-mask-image: url("../../media/sprite.svg#sort-asc-view");
           mask-image: url("../../media/sprite.svg#sort-asc-view");
 }
 
 @media (forced-colors: active) {
   :where(*) .tablesort--asc,
-  :where(*) [dir=rtl] .tablesort--asc,
+  :where(*) .tablesort--asc:is([dir=rtl] *),
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .tablesort--asc,
-  :is(#extra-specificity-hack, [data-drupal-admin-styles]) [dir=rtl] .tablesort--asc {
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .tablesort--asc:is([dir=rtl] *) {
     background: linktext;
   }
 }
 
 :where(*) .tablesort--desc,
-:where(*) [dir=rtl] .tablesort--desc,
+:where(*) .tablesort--desc:is([dir=rtl] *),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .tablesort--desc,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) [dir=rtl] .tablesort--desc {
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .tablesort--desc:is([dir=rtl] *) {
   -webkit-mask-image: url("../../media/sprite.svg#sort-desc-view");
           mask-image: url("../../media/sprite.svg#sort-desc-view");
 }
 
 @media (forced-colors: active) {
   :where(*) .tablesort--desc,
-  :where(*) [dir=rtl] .tablesort--desc,
+  :where(*) .tablesort--desc:is([dir=rtl] *),
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .tablesort--desc,
-  :is(#extra-specificity-hack, [data-drupal-admin-styles]) [dir=rtl] .tablesort--desc {
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .tablesort--desc:is([dir=rtl] *) {
     background: linktext;
   }
 }
@@ -2656,8 +2656,8 @@ button.link:active,
   margin-block-start: var(--gin-spacing-xs);
 }
 
-:where(*) html.js .form-autocomplete,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .form-autocomplete {
+:where(*) .form-autocomplete:is(html.js *),
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .form-autocomplete:is(html.js *) {
   padding-inline-end: 36px;
 }
 
@@ -2699,18 +2699,18 @@ button.link:active,
   padding-inline: 0;
 }
 
-:where(*) html.js input.form-linkit-autocomplete,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js input.form-linkit-autocomplete {
+:where(*) input.form-linkit-autocomplete:is(html.js *),
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) input.form-linkit-autocomplete:is(html.js *) {
   padding-inline-end: var(--gin-spacing-xl);
 }
 
-[dir="ltr"] :where(*) html.js input.form-linkit-autocomplete,
-[dir="ltr"] :is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js input.form-linkit-autocomplete {
+[dir="ltr"] :where(*) input.form-linkit-autocomplete:is(html.js *),
+[dir="ltr"] :is(#extra-specificity-hack, [data-drupal-admin-styles]) input.form-linkit-autocomplete:is(html.js *) {
   background-position: right 8px center;
 }
 
-[dir="rtl"] :where(*) html.js input.form-linkit-autocomplete,
-[dir="rtl"] :is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js input.form-linkit-autocomplete {
+[dir="rtl"] :where(*) input.form-linkit-autocomplete:is(html.js *),
+[dir="rtl"] :is(#extra-specificity-hack, [data-drupal-admin-styles]) input.form-linkit-autocomplete:is(html.js *) {
   background-position: left 8px center;
 }
 
@@ -3166,19 +3166,19 @@ button.link:active,
 }
 
 :where(*) .dropbutton-widget,
-:where(*) html.js .dropbutton-widget,
+:where(*) .dropbutton-widget:is(html.js *),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton-widget,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .dropbutton-widget {
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton-widget:is(html.js *) {
   background-color: transparent;
 }
 
-:where(*) html.js .dropbutton-wrapper.open .dropbutton-widget,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .dropbutton-wrapper.open .dropbutton-widget {
+:where(*):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton-widget,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton-widget {
   z-index: 502;
 }
 
-:where(*) html.js .dropbutton-wrapper.open .dropbutton,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .dropbutton-wrapper.open .dropbutton {
+:where(*):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton {
   background: var(--gin-bg-layer3);
 }
 
@@ -3594,86 +3594,86 @@ button.link:active,
   border-color: var(--gin-color-primary);
 }
 
-:where(*) html.js .dropbutton,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .dropbutton {
+:where(*):is(html.js, html.js *) .dropbutton,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton {
   height: 3rem;
   min-height: 3rem;
   box-sizing: border-box;
 }
 
-:where(*) html.js .dropbutton-wrapper:not(.open) .dropbutton__items,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .dropbutton-wrapper:not(.open) .dropbutton__items {
+:where(*):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__items,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__items {
   visibility: hidden;
   opacity: 0;
 }
 
-:where(*) html.js .dropbutton-wrapper .dropbutton__items,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .dropbutton-wrapper .dropbutton__items {
+:where(*):is(html.js, html.js *) .dropbutton-wrapper .dropbutton__items,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper .dropbutton__items {
   visibility: visible;
   opacity: 1;
   max-height: 30vh;
   overflow: auto;
 }
 
-:where(*) html.js .dropbutton-wrapper:not(.open) .dropbutton__item:first-of-type ~ .dropbutton__items,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .dropbutton-wrapper:not(.open) .dropbutton__item:first-of-type ~ .dropbutton__items {
+:where(*):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__item:first-of-type ~ .dropbutton__items,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__item:first-of-type ~ .dropbutton__items {
   display: none;
 }
 
-:where(*) html.js .dropbutton-wrapper:not(.open) .dropbutton__items .dropbutton__item:first-of-type ~ .dropbutton__item,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js .dropbutton-wrapper:not(.open) .dropbutton__items .dropbutton__item:first-of-type ~ .dropbutton__item {
+:where(*):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__items .dropbutton__item:first-of-type ~ .dropbutton__item,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__items .dropbutton__item:first-of-type ~ .dropbutton__item {
   display: block;
   height: auto;
 }
 
-:where(*) html.js.no-touchevents .dropbutton--multiple.dropbutton--small .dropbutton__item:first-of-type,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--multiple.dropbutton--small .dropbutton__item:first-of-type {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--multiple.dropbutton--small .dropbutton__item:first-of-type,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--multiple.dropbutton--small .dropbutton__item:first-of-type {
   margin-inline-end: 0;
 }
 
-:where(*) html.js.no-touchevents .dropbutton--multiple.dropbutton--small > .dropbutton__item:first-of-type,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--multiple.dropbutton--small > .dropbutton__item:first-of-type {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--multiple.dropbutton--small > .dropbutton__item:first-of-type,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--multiple.dropbutton--small > .dropbutton__item:first-of-type {
   margin-inline-end: var(--gin-spacing-xl);
 }
 
-:where(*) html.js.no-touchevents .dropbutton--multiple.dropbutton--extrasmall > .dropbutton__item:first-of-type,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--multiple.dropbutton--extrasmall > .dropbutton__item:first-of-type {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--multiple.dropbutton--extrasmall > .dropbutton__item:first-of-type,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--multiple.dropbutton--extrasmall > .dropbutton__item:first-of-type {
   margin-inline-end: var(--gin-spacing-l);
 }
 
-:where(*) html.js.no-touchevents .dropbutton--small,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--small {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--small,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--small {
   min-width: 0;
   height: 2.25rem;
   min-height: 2.25rem;
   border-radius: var(--gin-border-s);
 }
 
-:where(*) html.js.no-touchevents .dropbutton--small .dropbutton__toggle,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--small .dropbutton__toggle {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--small .dropbutton__toggle,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--small .dropbutton__toggle {
   width: calc(var(--dropbutton-small-toggle-size, 2rem) + 1px);
 }
 
-:where(*) html.js.no-touchevents .dropbutton--extrasmall,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--extrasmall {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--extrasmall,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--extrasmall {
   min-width: 0;
   height: 1.75rem;
   min-height: 1.75rem;
   border-radius: var(--gin-border-s);
 }
 
-:where(*) html.js.no-touchevents .dropbutton--extrasmall .dropbutton__toggle,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--extrasmall .dropbutton__toggle {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--extrasmall .dropbutton__toggle,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--extrasmall .dropbutton__toggle {
   width: calc(var(--dropbutton-extrasmall-toggle-size, 1.5rem) + 1px);
 }
 
-:where(*) html.js.no-touchevents .dropbutton--extrasmall .dropbutton__item:first-of-type > *,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--extrasmall .dropbutton__item:first-of-type > * {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--extrasmall .dropbutton__item:first-of-type > *,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--extrasmall .dropbutton__item:first-of-type > * {
   padding-inline: var(--gin-spacing-s);
 }
 
-:where(*) html.js.no-touchevents .dropbutton--multiple.dropbutton--extrasmall .dropbutton__items .dropbutton__item,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) html.js.no-touchevents .dropbutton--multiple.dropbutton--extrasmall .dropbutton__items .dropbutton__item {
+:where(*):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--multiple.dropbutton--extrasmall .dropbutton__items .dropbutton__item,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js.no-touchevents, html.js.no-touchevents *) .dropbutton--multiple.dropbutton--extrasmall .dropbutton__items .dropbutton__item {
   margin-inline-end: 0;
 }
 

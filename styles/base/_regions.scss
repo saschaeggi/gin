@@ -165,7 +165,7 @@
 }
 
 .toolbar-tray-open:not(.toolbar-vertical) .layout-container,
-body:not(.toolbar-tray-open) .layout-container {
+.layout-container:is(body:not(.toolbar-tray-open) *) {
   margin-inline: var(--gin-spacing-m);
 
   @include mq(small) {

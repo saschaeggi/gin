@@ -1,10 +1,10 @@
 .dropbutton-widget,
-html.js .dropbutton-widget {
+.dropbutton-widget:is(html.js *) {
   background-color: transparent;
 }
 
 // Overlay the dropdown button on top of the sticky header and main toolbar
-html.js {
+@include html-context('html.js') {
   .dropbutton-wrapper.open {
     .dropbutton-widget {
       z-index: 502; // Above toolbar and sticky header
@@ -232,7 +232,7 @@ html.js {
   }
 }
 
-html.js {
+@include html-context('html.js') {
   .dropbutton {
     height: 3rem;
     min-height: 3rem;
@@ -261,7 +261,7 @@ html.js {
   }
 }
 
-html.js.no-touchevents {
+@include html-context('html.js.no-touchevents') {
   .dropbutton--multiple.dropbutton--small .dropbutton__item:first-of-type {
     margin-inline-end: 0;
   }

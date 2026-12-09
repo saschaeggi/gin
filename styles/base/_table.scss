@@ -198,7 +198,7 @@ table {
 }
 
 .tablesort--asc,
-[dir="rtl"] .tablesort--asc {
+.tablesort--asc:is([dir="rtl"] *) {
   mask-image: icon('sort-asc');
 
   @media (forced-colors: active) {
@@ -207,7 +207,7 @@ table {
 }
 
 .tablesort--desc,
-[dir="rtl"] .tablesort--desc {
+.tablesort--desc:is([dir="rtl"] *) {
   mask-image: icon('sort-desc');
 
   @media (forced-colors: active) {
