@@ -28,6 +28,10 @@ libraries-override:
     js:
       misc/tabledrag.js: js/overrides/tabledrag.js
 
+  claro/drupal.nav-tabs:
+    js:
+      js/nav-tabs.js: js/overrides/nav-tabs.js
+
   # Gin overrides: disable
   # needed override to overcome dialog styling issues
   claro/claro.drupal.dialog:
