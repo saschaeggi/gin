@@ -172,3 +172,9 @@ table.entities-list {
     border-block-end: none; // Remove superfluous bottom.
   }
 }
+
+// Keep the iframe's z-index (set by Entity Browser) inside its container,
+// so it doesn't paint above the sticky header.
+.entity-browser-iframe-container {
+  isolation: isolate;
+}

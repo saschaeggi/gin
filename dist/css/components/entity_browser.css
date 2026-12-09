@@ -192,3 +192,7 @@ table.entities-list td {
   border-block-end: none;
 }
 
+.entity-browser-iframe-container {
+  isolation: isolate;
+}
+
