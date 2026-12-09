@@ -10,7 +10,7 @@
   const resizer = document.getElementById('gin-sidebar-draggable');
   const resizable = document.getElementById('gin_sidebar');
   let isResizing = false;
-  let startX, startWidth;
+  let startX, startWidth, directionFactor;
 
   Drupal.behaviors.ginSidebar = {
     attach: function attach(context) {
@@ -186,6 +186,8 @@
       isResizing = true;
       startX = e.clientX;
       startWidth = parseInt(document.defaultView.getComputedStyle(resizable).width, 10);
+      // The sidebar sits on the left in RTL, so dragging right widens it.
+      directionFactor = document.defaultView.getComputedStyle(resizable).direction === 'rtl' ? -1 : 1;
     },
 
     resizeEnd: () => {
@@ -199,7 +201,7 @@
 
     resizeWidth: (e) => {
       if (isResizing) {
-        let sidebarWidth = startWidth - (e.clientX - startX);
+        let sidebarWidth = startWidth - directionFactor * (e.clientX - startX);
 
         if (sidebarWidth <= 240) {
           sidebarWidth = 240;

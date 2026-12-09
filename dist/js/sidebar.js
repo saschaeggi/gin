@@ -2,7 +2,7 @@
   "./js/sidebar.js": function() {
     ((Drupal, drupalSettings, once) => {
       const toolbarVariant = drupalSettings.gin.toolbar_variant, storageDesktop = "Drupal.gin.sidebarExpanded.desktop", resizer = document.getElementById("gin-sidebar-draggable"), resizable = document.getElementById("gin_sidebar");
-      let startX, startWidth, isResizing = !1;
+      let startX, startWidth, directionFactor, isResizing = !1;
       Drupal.behaviors.ginSidebar = {
         attach: function(context) {
           Drupal.ginSidebar.init(context);
@@ -57,7 +57,8 @@
           document.addEventListener("touchmove", this.resizeWidth), document.addEventListener("touchend", this.resizeEnd);
         },
         resizeStart: e => {
-          e.preventDefault(), isResizing = !0, startX = e.clientX, startWidth = parseInt(document.defaultView.getComputedStyle(resizable).width, 10);
+          e.preventDefault(), isResizing = !0, startX = e.clientX, startWidth = parseInt(document.defaultView.getComputedStyle(resizable).width, 10), 
+          directionFactor = "rtl" === document.defaultView.getComputedStyle(resizable).direction ? -1 : 1;
         },
         resizeEnd: () => {
           isResizing = !1;
@@ -67,7 +68,7 @@
         },
         resizeWidth: e => {
           if (isResizing) {
-            let sidebarWidth = startWidth - (e.clientX - startX);
+            let sidebarWidth = startWidth - directionFactor * (e.clientX - startX);
             sidebarWidth <= 240 ? sidebarWidth = 240 : sidebarWidth >= 560 && (sidebarWidth = 560), 
             sidebarWidth = `${sidebarWidth}px`, document.documentElement.style.setProperty("--gin-sidebar-width", sidebarWidth);
           }
