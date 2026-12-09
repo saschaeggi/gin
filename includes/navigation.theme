@@ -15,15 +15,18 @@ function gin_preprocess_navigation(&$variables) {
   /** @var \Drupal\gin\GinSettings $settings */
   $settings = \Drupal::classResolver(GinSettings::class);
   $logo_default = $settings->getDefault('logo.use_default');
+  $core_navigation_enabled = _gin_module_is_active('navigation');
   $variables['icon_path'] = !$logo_default ? $settings->getDefault('logo.path') : '';
   $variables['toolbar_variant'] = $settings->get('classic_toolbar');
-  $variables['core_navigation'] = _gin_module_is_active('navigation');
+  $variables['core_navigation'] = $core_navigation_enabled;
   $variables['is_backend'] = TRUE;
 
-  // Attach the new drupal navigation styles.
-  $variables['#attached']['library'][] = 'gin/core_navigation';
+  if ($core_navigation_enabled) {
+    // Attach the new drupal navigation styles.
+    $variables['#attached']['library'][] = 'gin/core_navigation';
+  }
 
-  if (!_gin_module_is_active('navigation')) {
+  if (!$core_navigation_enabled) {
     $variables['#attached']['library'][] = 'gin/core_navigation_without_topbar';
   }
 }
