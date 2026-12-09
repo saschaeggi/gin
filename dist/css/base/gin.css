@@ -470,6 +470,7 @@ button.link:active,
 :where(*) .media-library-views-form,
 :where(*) .user-admin-permissions,
 :where(*) .field-config-form,
+:where(*) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper-shadow,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .block-system > form,
@@ -481,7 +482,8 @@ button.link:active,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .admin.my-workbench,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .media-library-views-form,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .user-admin-permissions,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form {
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) {
   margin-block-start: 0;
   box-shadow: var(--gin-shadow-l1);
   border-radius: var(--gin-border-l);
@@ -499,6 +501,7 @@ button.link:active,
 .gin--dark-mode :where(*) .media-library-views-form,
 .gin--dark-mode :where(*) .user-admin-permissions,
 .gin--dark-mode :where(*) .field-config-form,
+.gin--dark-mode :where(*) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper),
 .gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper,
 .gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper-shadow,
 .gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .block-system > form,
@@ -510,7 +513,8 @@ button.link:active,
 .gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .admin.my-workbench,
 .gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .media-library-views-form,
 .gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .user-admin-permissions,
-.gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form {
+.gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form,
+.gin--dark-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) {
   box-shadow: 0 6px 16px var(--gin-border-color-layer);
 }
 
@@ -526,6 +530,7 @@ button.link:active,
 .gin--high-contrast-mode :where(*) .media-library-views-form,
 .gin--high-contrast-mode :where(*) .user-admin-permissions,
 .gin--high-contrast-mode :where(*) .field-config-form,
+.gin--high-contrast-mode :where(*) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper),
 .gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper,
 .gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper-shadow,
 .gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .block-system > form,
@@ -537,7 +542,8 @@ button.link:active,
 .gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .admin.my-workbench,
 .gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .media-library-views-form,
 .gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .user-admin-permissions,
-.gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form {
+.gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form,
+.gin--high-contrast-mode :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) {
   box-shadow: none;
 }
 
@@ -551,6 +557,7 @@ button.link:active,
 :where(*) .media-library-views-form,
 :where(*) .user-admin-permissions,
 :where(*) .field-config-form,
+:where(*) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .block-system-main-block > form,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .views-exposed-form.views-exposed-form,
@@ -560,7 +567,8 @@ button.link:active,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .admin.my-workbench,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .media-library-views-form,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .user-admin-permissions,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form {
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) {
   width: 100%;
   padding: var(--gin-spacing-s);
   background: var(--gin-bg-layer);
@@ -579,6 +587,7 @@ button.link:active,
   :where(*) .media-library-views-form,
   :where(*) .user-admin-permissions,
   :where(*) .field-config-form,
+  :where(*) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper),
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper,
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .block-system-main-block > form,
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .views-exposed-form.views-exposed-form,
@@ -588,7 +597,8 @@ button.link:active,
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .admin.my-workbench,
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .media-library-views-form,
   :is(#extra-specificity-hack, [data-drupal-admin-styles]) .user-admin-permissions,
-  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form {
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) {
     padding: var(--gin-spacing-l);
   }
 }
@@ -613,6 +623,8 @@ button.link:active,
 :where(*) .user-admin-permissions .layout-region-node-main > .form-wrapper:first-of-type .form-item,
 :where(*) .field-config-form > .form-wrapper:first-of-type .form-item,
 :where(*) .field-config-form .layout-region-node-main > .form-wrapper:first-of-type .form-item,
+:where(*) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) > .form-wrapper:first-of-type .form-item,
+:where(*) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) .layout-region-node-main > .form-wrapper:first-of-type .form-item,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper > .form-wrapper:first-of-type .form-item,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-layer-wrapper .layout-region-node-main > .form-wrapper:first-of-type .form-item,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .block-system-main-block > form > .form-wrapper:first-of-type .form-item,
@@ -632,7 +644,9 @@ button.link:active,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .user-admin-permissions > .form-wrapper:first-of-type .form-item,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .user-admin-permissions .layout-region-node-main > .form-wrapper:first-of-type .form-item,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form > .form-wrapper:first-of-type .form-item,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form .layout-region-node-main > .form-wrapper:first-of-type .form-item {
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-config-form .layout-region-node-main > .form-wrapper:first-of-type .form-item,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) > .form-wrapper:first-of-type .form-item,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .field-group-tabs-wrapper:not(form .field-group-tabs-wrapper) .layout-region-node-main > .form-wrapper:first-of-type .form-item {
   margin-block-start: 0;
 }
 

@@ -21,7 +21,8 @@
 .admin.my-workbench,
 .media-library-views-form,
 .user-admin-permissions,
-.field-config-form
+.field-config-form,
+.field-group-tabs-wrapper:not(form .field-group-tabs-wrapper)
 {
   margin-block-start: 0;
   box-shadow: var(--gin-shadow-l1);
@@ -45,7 +46,8 @@
 .admin.my-workbench,
 .media-library-views-form,
 .user-admin-permissions,
-.field-config-form
+.field-config-form,
+.field-group-tabs-wrapper:not(form .field-group-tabs-wrapper)
 {
   width: 100%;
   padding: var(--gin-spacing-s);
