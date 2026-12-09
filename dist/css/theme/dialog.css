@@ -333,6 +333,8 @@
 .ui-dialog .form-element {
   color: var(--gin-color-text);
   line-height: var(--input-line-height);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0;
   padding-block: calc(var(--input-padding-vertical) - 1px);
   padding-inline: var(--input-padding-horizontal);
   min-height: calc(var(--input-padding-vertical) * 2 + var(--input-line-height));
@@ -377,6 +379,8 @@
 
 .ui-dialog .form-textarea-wrapper textarea {
   max-width: 100%;
+  -webkit-hyphens: none;
+          hyphens: none;
 }
 
 .ui-dialog .form-item--editor-format,
