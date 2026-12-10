@@ -272,6 +272,19 @@ table.treetable tr.branch {
   background-color: transparent;
 }
 
+.gin--dark-mode table.treetable tr.branch {
+  background-color: var(--gin-bg-layer2);
+  color: var(--gin-color-text);
+}
+
+.gin--dark-mode table.treetable tr.branch td {
+  color: var(--gin-color-text);
+}
+
+.gin--dark-mode table.treetable tr.branch td a {
+  color: var(--gin-color-primary);
+}
+
 .ui-dialog .gin-layer-wrapper {
   margin-block: var(--gin-spacing-l);
 }

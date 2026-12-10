@@ -260,6 +260,19 @@ ul.paragraphs-add-dialog-list {
 table.treetable {
   tr.branch {
     background-color: transparent;
+
+    .gin--dark-mode & {
+      background-color: var(--gin-bg-layer2);
+      color: var(--gin-color-text);
+
+      td {
+        color: var(--gin-color-text);
+      }
+
+      td a {
+        color: var(--gin-color-primary);
+      }
+    }
   }
 }
 
