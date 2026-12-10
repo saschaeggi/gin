@@ -37,7 +37,7 @@
   --gin-status-success-bg: #26a76930;
   --gin-status-warning-text: #{mix(black, #d8b234, 40%)};
   --gin-status-warning-bg: rgba(226, 151, 0, .15);
-  --gin-status-danger-text: #cc3d3d;
+  --gin-status-danger-text: #bd3636;
   --gin-status-danger-bg: rgba(222, 117, 96, .15);
 
   --gin-color-contextual: var(--gin-color-text);
@@ -294,7 +294,7 @@
   --gin-status-success-bg: #26a76940;
   --gin-status-warning-text: #{mix(white, #d8b234, 40%)};
   --gin-status-warning-bg: rgba(226, 151, 0, .15);
-  --gin-status-danger-text: #{mix(white, #cc3d3d, 50%)};
+  --gin-status-danger-text: #{mix(white, #bd3636, 50%)};
   --gin-status-danger-bg: rgba(222, 117, 96, .15);
 
   // Shadows

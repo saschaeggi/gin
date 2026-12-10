@@ -31,7 +31,7 @@
   --gin-status-success-bg: #26a76930;
   --gin-status-warning-text: #826b1f;
   --gin-status-warning-bg: rgba(226, 151, 0, .15);
-  --gin-status-danger-text: #cc3d3d;
+  --gin-status-danger-text: #bd3636;
   --gin-status-danger-bg: rgba(222, 117, 96, .15);
   --gin-color-contextual: var(--gin-color-text);
   --gin-color-contextual-text: #eee;
@@ -231,7 +231,7 @@
   --gin-status-success-bg: #26a76940;
   --gin-status-warning-text: #e8d185;
   --gin-status-warning-bg: rgba(226, 151, 0, .15);
-  --gin-status-danger-text: #e69e9e;
+  --gin-status-danger-text: #de9b9b;
   --gin-status-danger-bg: rgba(222, 117, 96, .15);
   --gin-shadow-l1: 0 1px 2px rgb(0 0 0 / 2%), 0 3px 4px rgb(0 0 0 / 3%), 0 5px 8px rgb(0 0 0 / 4%);
   --gin-shadow-l2: 0 1px 2px rgb(0 0 0 / 2%), 0 3px 4px rgb(0 0 0 / 3%), 0 5px 8px rgb(0 0 0 / 4%), 0 20px 24px rgb(0 0 0 / 12%);

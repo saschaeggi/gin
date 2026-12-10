@@ -4898,11 +4898,6 @@ button.link:active,
   display: none;
 }
 
-:where(*) .project-update__status--security-error,
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .project-update__status--security-error {
-  color: var(--gin-color-danger);
-}
-
 :where(*) .color-success,
 :where(*) tr.color-success,
 :where(*) .color-checked,
