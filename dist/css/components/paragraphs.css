@@ -39,7 +39,7 @@
   margin: 0 auto;
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable {
   display: flex;
   align-items: center;
   position: relative;
@@ -51,23 +51,23 @@
   border-radius: var(--gin-border-m);
 }
 
-[dir="ltr"] .paragraphs-tabs-wrapper .field-multiple-table .draggable {
+[dir="ltr"] .paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable {
   box-shadow: 4px 4px 10px var(--gin-bg-layer2);
 }
 
-[dir="rtl"] .paragraphs-tabs-wrapper .field-multiple-table .draggable {
+[dir="rtl"] .paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable {
   box-shadow: -4px 4px 10px var(--gin-bg-layer2);
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable.drag {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable.drag {
   background-color: var(--gin-bg-warning-light);
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable.drag-previous > .tabledrag-cell {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable.drag-previous > .tabledrag-cell {
   position: relative;
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable.drag-previous > .tabledrag-cell::before {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable.drag-previous > .tabledrag-cell::before {
   content: "";
   display: block;
   position: absolute;
@@ -79,28 +79,28 @@
   border-radius: var(--gin-border-xxs);
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable td {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable td {
   padding: var(--gin-spacing-xxs);
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable > td {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable > td {
   position: relative;
   display: table-cell;
   flex: 0 0 auto;
   height: auto;
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable > td:nth-child(2) {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable > td:nth-child(2) {
   flex: 1 0 0;
   min-width: 0;
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable .has-multiple-fields-remove-button {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable .has-multiple-fields-remove-button {
   width: 100%;
   padding-inline-end: 0 !important;
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable .tabledrag-handle::after {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable .tabledrag-handle::after {
   -webkit-mask-image: url("../../media/sprite.svg#drag-dots-view");
           mask-image: url("../../media/sprite.svg#drag-dots-view");
   -webkit-mask-repeat: no-repeat;
@@ -111,11 +111,11 @@
           mask-size: 16px 16px;
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable .tabledrag-changed {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable .tabledrag-changed {
   display: none;
 }
 
-.paragraphs-tabs-wrapper .field-multiple-table .draggable:hover, .paragraphs-tabs-wrapper .field-multiple-table .draggable:focus-within {
+.paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable:hover, .paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable:focus-within {
   position: relative;
   border: 1px solid var(--gin-color-text);
   box-shadow: 0 0 0 1px var(--gin-color-text);
@@ -285,7 +285,7 @@ html.js .paragraph-type-icon {
   width: 32px;
 }
 
-.gin--dark-mode .paragraphs-tabs-wrapper .field-multiple-table .draggable {
+.gin--dark-mode .paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable {
   background: var(--gin-bg-layer2);
   box-shadow: none;
 }

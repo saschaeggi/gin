@@ -47,7 +47,9 @@
       }
     }
 
-    .draggable {
+    // Only the paragraph rows, not rows of nested multi-value widget tables
+    // such as the file widget table.
+    > tbody > .draggable {
       display: flex;
       align-items: center;
       position: relative;
@@ -302,7 +304,7 @@ html.js .paragraph-type-icon {
 
 // Darkmode overrides
 .gin--dark-mode {
-  .paragraphs-tabs-wrapper .field-multiple-table .draggable {
+  .paragraphs-tabs-wrapper .field-multiple-table > tbody > .draggable {
     background: var(--gin-bg-layer2);
     box-shadow: none;
   }
