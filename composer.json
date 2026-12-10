@@ -32,8 +32,8 @@
         }
     ],
     "minimum-stability": "dev",
-    "require": {
-        "drupal/gin_toolbar": "^3.0"
+    "suggest": {
+        "drupal/gin_toolbar": "Only for sites that still use core's deprecated Toolbar module: Gin styling for the toolbar on pages rendered by a front-end theme other than Gin."
     },
     "scripts": {
         "phpcs": "phpcs -s --runtime-set ignore_warnings_on_exit 1 --runtime-set ignore_errors_on_exit 0 'web/modules/custom'"

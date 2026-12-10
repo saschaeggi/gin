@@ -25,7 +25,7 @@ Gin can be used in a headless environment, as it provides a nice [login screen](
 
 This theme requires Drupal core >= 9.0.
 
-**Note**: For all functions to work properly, it is recommended that you also install [Gin Toolbar](https://drupal.org/project/gin_toolbar).
+**Note**: Gin works without [Gin Toolbar](https://www.drupal.org/project/gin_toolbar). Sites that use core's Navigation module don't need it and should uninstall it. Gin Toolbar is only required on sites that still use core's Toolbar module, which is [deprecated](https://www.drupal.org/node/3223395#s-toolbar) and replaced by Navigation. There it applies Gin's toolbar styling to pages rendered by a front-end theme other than Gin. Such sites must require it in their project's `composer.json`.
 
 ## Installation
 
