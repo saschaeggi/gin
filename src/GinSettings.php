@@ -2,8 +2,10 @@
 
 namespace Drupal\gin;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
@@ -29,11 +31,14 @@ class GinSettings implements ContainerInjectionInterface {
    *   The config factory.
    * @param \Drupal\user\UserDataInterface|null $userData
    *   The user data service.
+   * @param \Drupal\Core\Extension\ThemeSettingsProvider|null $themeSettingsProvider
+   *   The theme settings provider, NULL before Drupal 11.3.
    */
   public function __construct(
     protected AccountInterface $currentUser,
     protected ConfigFactoryInterface $configFactory,
     protected ?UserDataInterface $userData,
+    protected ?ThemeSettingsProvider $themeSettingsProvider = NULL,
   ) {
   }
 
@@ -44,7 +49,8 @@ class GinSettings implements ContainerInjectionInterface {
     return new static(
       $container->get('current_user'),
       $container->get('config.factory'),
-      $container->get('user.data', ContainerInterface::NULL_ON_INVALID_REFERENCE)
+      $container->get('user.data', ContainerInterface::NULL_ON_INVALID_REFERENCE),
+      $container->has(ThemeSettingsProvider::class) ? $container->get(ThemeSettingsProvider::class) : NULL,
     );
   }
 
@@ -76,7 +82,7 @@ class GinSettings implements ContainerInjectionInterface {
     }
     if (is_null($value)) {
       $admin_theme = $this->getAdminTheme();
-      $value = theme_get_setting($name, $admin_theme);
+      $value = $this->getThemeSetting($name, $admin_theme);
     }
     return $value;
   }
@@ -92,7 +98,7 @@ class GinSettings implements ContainerInjectionInterface {
    */
   public function getDefault($name) {
     $admin_theme = $this->getAdminTheme();
-    return theme_get_setting($name, $admin_theme);
+    return $this->getThemeSetting($name, $admin_theme);
   }
 
   /**
@@ -134,7 +140,7 @@ class GinSettings implements ContainerInjectionInterface {
    */
   public function allowUserOverrides() {
     $admin_theme = $this->getAdminTheme();
-    return theme_get_setting('show_user_theme_settings', $admin_theme);
+    return $this->getThemeSetting('show_user_theme_settings', $admin_theme);
   }
 
   /**
@@ -177,7 +183,7 @@ class GinSettings implements ContainerInjectionInterface {
       $account = $this->currentUser;
     }
     $admin_theme = $this->getAdminTheme();
-    return theme_get_setting($name, $admin_theme) !== $this->get($name, $account);
+    return $this->getThemeSetting($name, $admin_theme) !== $this->get($name, $account);
   }
 
   /**
@@ -192,6 +198,26 @@ class GinSettings implements ContainerInjectionInterface {
       $admin_theme = $this->configFactory->get('system.theme')->get('default');
     }
     return $admin_theme;
+  }
+
+  /**
+   * Get a theme setting, compatible with Drupal < 11.3.
+   *
+   * @param string $name
+   *   The name of the setting.
+   * @param string|null $theme
+   *   The machine name of the theme.
+   *
+   * @return mixed
+   *   The value of the requested setting.
+   */
+  private function getThemeSetting(string $name, ?string $theme): mixed {
+    return DeprecationHelper::backwardsCompatibleCall(
+      \Drupal::VERSION,
+      '11.3.0',
+      fn() => $this->themeSettingsProvider->getSetting($name, $theme),
+      fn() => theme_get_setting($name, $theme),
+    );
   }
 
   /**
