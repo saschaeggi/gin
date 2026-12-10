@@ -160,6 +160,14 @@
   }
 }
 
+// Claro's page template (e.g. Claro as front-end theme with Gin Toolbar):
+// keep the tabs inside its colored header.
+header.content-header .is-horizontal .tabs--primary {
+  @include mq(small) {
+    margin-block-end: 0;
+  }
+}
+
 .horizontal-tabs ul.horizontal-tabs-list {
   &::before {
     z-index: 1;

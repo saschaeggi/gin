@@ -170,6 +170,12 @@
   background: var(--gin-bg-layer);
 }
 
+@media (min-width: 48em) {
+  header.content-header .is-horizontal .tabs--primary {
+    margin-block-end: 0;
+  }
+}
+
 .horizontal-tabs ul.horizontal-tabs-list::before {
   z-index: 1;
   background: var(--gin-bg-layer);
