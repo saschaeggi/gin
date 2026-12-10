@@ -17,15 +17,19 @@
 }
 
 .dropbutton {
+  // Size of the toggle. The room reserved for it in the first item and the
+  // toggle itself both use these, so they always match.
+  --gin-dropbutton-toggle-width: calc(var(--gin-spacing-xxl) + 1px);
+  --gin-dropbutton-toggle-height: 2.75rem;
+
   border: 2px solid var(--gin-color-primary);
   border-radius: var(--gin-border-m);
   box-shadow: 0 1px 2px var(--gin-color-primary-light);
 
-  // Offset for select button on first item
+  // Leave room for the toggle on first item. The toggle draws its own divider.
   &--multiple > .dropbutton__item:first-of-type {
     height: 100%;
-    margin-inline-end: calc(var(--dropbutton-extrasmall-toggle-size) + var(--dropbutton-toggle-size-spacing) + -2px) !important;
-    border-inline-end: 1px solid var(--gin-color-primary-light-active);
+    margin-inline-end: var(--gin-dropbutton-toggle-width) !important;
 
     input {
       color: var(--gin-color-primary);
@@ -69,8 +73,6 @@
   &__toggle {
     inset-block-start: 2px;
     inset-inline-end: 2px;
-    width: calc(var(--gin-spacing-xxl) + 1px);
-    height: 2.75rem;
     border-inline-start: var(--dropbutton-border-size, 1px) solid var(--gin-color-primary) !important;
 
     &:hover {
@@ -261,39 +263,41 @@
   }
 }
 
+// This selector is more specific than Claro's size variants of the toggle.
+.dropbutton .dropbutton-toggle > .dropbutton__toggle {
+  box-sizing: border-box;
+  width: var(--gin-dropbutton-toggle-width);
+  height: var(--gin-dropbutton-toggle-height);
+}
+
+// Like Claro, keep the default size on touch devices.
 @include html-context('html.js.no-touchevents') {
-  .dropbutton--multiple.dropbutton--small .dropbutton__item:first-of-type {
+  .dropbutton--multiple.dropbutton--small .dropbutton__items .dropbutton__item {
     margin-inline-end: 0;
   }
 
-  .dropbutton--multiple.dropbutton--small > .dropbutton__item:first-of-type {
-    margin-inline-end: var(--gin-spacing-xl);
-  }
-
-  .dropbutton--multiple.dropbutton--extrasmall > .dropbutton__item:first-of-type {
-    margin-inline-end: var(--gin-spacing-l);
-  }
-
   .dropbutton--small {
+    --gin-dropbutton-toggle-width: calc(var(--dropbutton-small-toggle-size, 2rem) + 1px);
+    --gin-dropbutton-toggle-height: 2rem;
+
     min-width: 0;
     height: 2.25rem;
     min-height: 2.25rem;
     border-radius: var(--gin-border-s);
 
-    .dropbutton__toggle {
-      width: calc(var(--dropbutton-small-toggle-size, 2rem) + 1px);
+    .dropbutton__item:first-of-type > * {
+      padding-inline: var(--gin-spacing-m);
     }
   }
 
   .dropbutton--extrasmall {
+    --gin-dropbutton-toggle-width: calc(var(--dropbutton-extrasmall-toggle-size, 1.5rem) + 1px);
+    --gin-dropbutton-toggle-height: 1.5rem;
+
     min-width: 0;
     height: 1.75rem;
     min-height: 1.75rem;
     border-radius: var(--gin-border-s);
-
-    .dropbutton__toggle {
-      width: calc(var(--dropbutton-extrasmall-toggle-size, 1.5rem) + 1px);
-    }
 
     .dropbutton__item:first-of-type > * {
       padding-inline: var(--gin-spacing-s);
