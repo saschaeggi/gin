@@ -26,6 +26,7 @@
     "babel-eslint": "10.0.1",
     "babel-loader": "^8.2.2",
     "clean-webpack-plugin": "^4.0.0",
+    "core-js": "^3.9.1",
     "css-loader": "^5.2.7",
     "dotenv-webpack": "^7.0.1",
     "es6-promise": "^4.1.1",
@@ -39,10 +40,13 @@
     "file-loader": "^5.0.2",
     "img-loader": "^4.0.0",
     "mini-css-extract-plugin": "^0.11.3",
+    "postcss": "^8.5.34",
     "postcss-loader": "^6.2.1",
     "postcss-perfectionist": "^2.3.9",
+    "postcss-rtl-logical-properties": "^1.0.7",
     "postcss-rtlcss": "^3.5.2",
     "raw-loader": "^4.0.2",
+    "sass": "^1.77.8",
     "sass-loader": "^12.3.0",
     "sass-resources-loader": "^2.2.4",
     "svg-inline-loader": "^0.8.2",
@@ -54,12 +58,6 @@
     "webpack-merge": "^5.7.3",
     "webpack-notifier": "^1.13.0",
     "webpack-remove-empty-scripts": "^0.7.1"
-  },
-  "dependencies": {
-    "core-js": "^3.9.1",
-    "postcss": "^8.4.47",
-    "postcss-rtl-logical-properties": "^1.0.7",
-    "sass": "^1.44.0"
   },
   "repository": {
     "type": "git",
