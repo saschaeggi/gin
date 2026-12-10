@@ -21,6 +21,29 @@
           observer.observe(element);
         }
       });
+
+      // Drupal.displace() measures the bottom edge of every [data-offset-top]
+      // element, so the secondary toolbar only counts while it is in view.
+      // Re-measure on scroll and broadcast only when the offset changes.
+      // @see https://www.drupal.org/project/gin/issues/3573229
+      once('ginSecondaryToolbarDisplace', '.gin-secondary-toolbar').forEach((secondaryToolbar) => {
+        secondaryToolbar.setAttribute('data-offset-top', '');
+        Drupal.displace(true);
+
+        let frame = null;
+        window.addEventListener('scroll', () => {
+          if (frame) {
+            return;
+          }
+          frame = requestAnimationFrame(() => {
+            frame = null;
+            const previousTop = Drupal.displace.offsets.top;
+            if (Drupal.displace(false).top !== previousTop) {
+              Drupal.displace(true);
+            }
+          });
+        }, { passive: true });
+      });
     }
   };
 })(Drupal);

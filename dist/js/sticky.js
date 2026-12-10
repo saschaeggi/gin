@@ -11,6 +11,18 @@
           threshold: [ 1 ]
         }), element = document.querySelector(".region-sticky-watcher");
         element && observer.observe(element);
+      })), once("ginSecondaryToolbarDisplace", ".gin-secondary-toolbar").forEach((secondaryToolbar => {
+        secondaryToolbar.setAttribute("data-offset-top", ""), Drupal.displace(!0);
+        let frame = null;
+        window.addEventListener("scroll", (() => {
+          frame || (frame = requestAnimationFrame((() => {
+            frame = null;
+            const previousTop = Drupal.displace.offsets.top;
+            Drupal.displace(!1).top !== previousTop && Drupal.displace(!0);
+          })));
+        }), {
+          passive: !0
+        });
       }));
     }
   };
