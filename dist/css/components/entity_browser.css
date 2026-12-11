@@ -126,29 +126,29 @@ table.entities-list td {
   margin-block-end: var(--gin-spacing-m);
 }
 
-.gin-entity-browser .entity-browser-form .views-row {
+.gin-entity-browser .entity-browser-form .views-row:has(img) {
   border: 1px solid var(--gin-border-color);
   border-radius: calc(var(--gin-border-xl) + 2px);
   position: relative;
 }
 
-.gin-entity-browser .entity-browser-form .views-row .views-field-thumbnail__target-id:hover, .gin-entity-browser .entity-browser-form .views-row .views-field-thumbnail__target-id:focus {
+.gin-entity-browser .entity-browser-form .views-row:has(img) .views-field-thumbnail__target-id:hover, .gin-entity-browser .entity-browser-form .views-row:has(img) .views-field-thumbnail__target-id:focus {
   cursor: pointer;
   border-color: var(--gin-color-primary);
 }
 
-.gin-entity-browser .entity-browser-form .views-row .views-field-name {
+.gin-entity-browser .entity-browser-form .views-row:has(img) .views-field-name {
   padding: var(--gin-spacing-xs);
 }
 
-.gin-entity-browser .entity-browser-form .views-row .views-field-entity-browser-select {
+.gin-entity-browser .entity-browser-form .views-row:has(img) .views-field-entity-browser-select {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
   margin: var(--gin-spacing-s);
 }
 
-.gin-entity-browser .entity-browser-form .views-row .views-field-entity-browser-select .form-item {
+.gin-entity-browser .entity-browser-form .views-row:has(img) .views-field-entity-browser-select .form-item {
   margin: 0;
 }
 

@@ -94,7 +94,7 @@ table.entities-list {
       margin-block-end: var(--gin-spacing-m);
     }
 
-    .views-row {
+    .views-row:has(img) {
       border: 1px solid var(--gin-border-color);
       border-radius: calc(var(--gin-border-xl) + 2px);
       position: relative;
