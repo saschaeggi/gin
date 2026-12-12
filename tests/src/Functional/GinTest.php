@@ -3,12 +3,14 @@
 namespace Drupal\Tests\gin\Functional;
 
 use Drupal\Tests\BrowserTestBase;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the gin admin theme.
  *
  * @group gin
  */
+#[RunTestsInSeparateProcesses]
 class GinTest extends BrowserTestBase {
 
   /**
@@ -105,6 +107,52 @@ class GinTest extends BrowserTestBase {
     $response = $this->drupalGet('/admin/content');
     $this->assertSession()->statusCodeEquals(200);
     $this->assertStringContainsString('"preset_focus_color":"blue"', $response);
+  }
+
+  /**
+   * Tests that a WebP logo can be uploaded.
+   *
+   * @see https://www.drupal.org/project/gin/issues/3508555
+   */
+  public function testWebpLogoUpload(): void {
+    \Drupal::service('module_installer')->install(['file']);
+
+    $this->drupalGet('/admin/appearance/settings/gin');
+    $this->submitForm([
+      'default_logo' => FALSE,
+      'files[logo_upload]' => \Drupal::root() . '/core/tests/fixtures/files/img-test.webp',
+    ], 'Save configuration');
+
+    $this->assertSession()->statusMessageNotExists('error');
+    $this->assertSession()->statusMessageContains('The configuration options have been saved.', 'status');
+    $this->assertStringEndsWith('img-test.webp', $this->config('gin.settings')->get('logo.path'));
+  }
+
+  /**
+   * Tests that the settings form flag labels are translatable.
+   *
+   * @see https://www.drupal.org/project/gin/issues/3508553
+   */
+  public function testFlagLabelsAreTranslatable(): void {
+    $this->writeSettings([
+      'settings' => [
+        'locale_custom_strings_en' => [
+          '' => (object) [
+            'value' => [
+              'Experimental' => 'Experimental (custom)',
+              'Beta' => 'Beta (custom)',
+              'New' => 'New (custom)',
+            ],
+            'required' => TRUE,
+          ],
+        ],
+      ],
+    ]);
+
+    $this->drupalGet('/admin/appearance/settings/gin');
+    $this->assertSession()->elementTextEquals('css', '.gin-experimental-flag', 'Experimental (custom)');
+    $this->assertSession()->elementTextEquals('css', '.gin-beta-flag', 'Beta (custom)');
+    $this->assertSession()->elementTextEquals('css', '.gin-new-flag', 'New (custom)');
   }
 
   /**

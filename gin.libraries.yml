@@ -26,7 +26,7 @@ gin_ckeditor:
 gin_init:
   header: true
   js:
-    dist/js/init.js: { minified: false, preprocess: false, weight: -99 }
+    dist/js/init.js: { minified: false, preprocess: false }
   dependencies:
     - core/drupalSettings
 
@@ -154,7 +154,7 @@ gin_accent:
   js:
     dist/js/accent.js: { minified: false }
   dependencies:
-    - core/drupalSettings
+    - core/drupal
     - core/once
 
 # Libraries
@@ -203,11 +203,11 @@ gin_custom_css:
 
 once:
   js:
-    js/libs/once.js: { minified: true, weight: -1 }
+    js/libs/once.js: { minified: true }
 
 scrollsync:
   js:
-    js/libs/scrollsync.js: { minified: true, weight: -1 }
+    js/libs/scrollsync.js: { minified: true }
 
 floating-ui:
   js:

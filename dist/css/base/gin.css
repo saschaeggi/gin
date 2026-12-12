@@ -1498,8 +1498,9 @@ button.link:active,
   margin-block-start: calc(var(--gin-spacing-xs) * -1);
 }
 
-:where(*) .gin-table-scroll-wrapper:has(.dropbutton-wrapper.open),
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-table-scroll-wrapper:has(.dropbutton-wrapper.open) {
+:where(*) .gin-table-scroll-wrapper:has(.dropbutton-wrapper.open), :where(*) .gin-table-scroll-wrapper:has(.chosen-container.chosen-with-drop),
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-table-scroll-wrapper:has(.dropbutton-wrapper.open),
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-table-scroll-wrapper:has(.chosen-container.chosen-with-drop) {
   overflow: visible;
 }
 

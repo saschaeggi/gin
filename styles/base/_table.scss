@@ -6,7 +6,8 @@
   -webkit-overflow-scrolling: touch;
   margin-block-start: calc(var(--gin-spacing-xs) * -1);
 
-  &:has(.dropbutton-wrapper.open) {
+  &:has(.dropbutton-wrapper.open),
+  &:has(.chosen-container.chosen-with-drop) {
     overflow: visible;
   }
 }

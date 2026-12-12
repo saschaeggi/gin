@@ -1,0 +1,15 @@
+# Deprecation patterns ignored in tests, one regex per line.
+# Set through SYMFONY_DEPRECATIONS_HELPER in .gitlab-ci.yml.
+
+# Drupal 11.5 deprecates procedural hooks in .theme files; moving them to
+# classes is a follow-up.
+%^Using [a-z_]+\.theme is deprecated in drupal:11\.5\.0%
+
+# Gin still supports the classic toolbar, so its tests install these modules.
+%^The module '(shortcut|toolbar)' is deprecated%
+
+# Removing the CSS weights changes the stylesheet order; follow-up.
+%^Setting a custom weight for CSS files is deprecated in drupal:11\.5\.0%
+
+# Triggered by the Claro base theme (media-library.ui.js) in Drupal 11.5.0.
+%^Setting a custom weight for JavaScript files is deprecated in drupal:11\.5\.0%

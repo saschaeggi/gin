@@ -23,6 +23,16 @@ class GinSettings implements ContainerInjectionInterface {
   use StringTranslationTrait;
 
   /**
+   * Per-request cache of userOverrideEnabled(), keyed by user ID.
+   *
+   * Static because the class is instantiated through the class resolver, not
+   * as a shared service.
+   *
+   * @var bool[]
+   */
+  protected static array $userOverrides = [];
+
+  /**
    * Settings constructor.
    *
    * @param \Drupal\Core\Session\AccountInterface $currentUser
@@ -117,6 +127,7 @@ class GinSettings implements ContainerInjectionInterface {
     $this->userData->delete('gin', $account->id());
     $this->userData->set('gin', $account->id(), 'enable_user_settings', TRUE);
     $this->userData->set('gin', $account->id(), 'settings', $settings);
+    unset(static::$userOverrides[$account->id()]);
   }
 
   /**
@@ -130,6 +141,7 @@ class GinSettings implements ContainerInjectionInterface {
       $account = $this->currentUser;
     }
     $this->userData->delete('gin', $account->id());
+    unset(static::$userOverrides[$account->id()]);
   }
 
   /**
@@ -153,18 +165,12 @@ class GinSettings implements ContainerInjectionInterface {
    *   TRUE or FALSE.
    */
   public function userOverrideEnabled(?AccountInterface $account = NULL) {
-    $overrides = &drupal_static(__CLASS__ . '_' . __METHOD__, []);
-
     if (!$account || !$this->userData) {
       $account = $this->currentUser;
     }
 
-    if (!isset($overrides[$account->id()])) {
-      $overrides[$account->id()] = $this->allowUserOverrides()
-        && (bool) $this->userData->get('gin', $account->id(), 'enable_user_settings');
-    }
-
-    return $overrides[$account->id()];
+    return static::$userOverrides[$account->id()] ??= $this->allowUserOverrides()
+      && (bool) $this->userData->get('gin', $account->id(), 'enable_user_settings');
   }
 
   /**
@@ -230,9 +236,9 @@ class GinSettings implements ContainerInjectionInterface {
    *   The theme setting form elements.
    */
   public function getSettingsForm(?AccountInterface $account = NULL): array {
-    $experimental_label = ' <span class="gin-experimental-flag">Experimental</span>';
-    $beta_label = ' <span class="gin-beta-flag">Beta</span>';
-    $new_label = ' <span class="gin-new-flag">New</span>';
+    $experimental_label = ' <span class="gin-experimental-flag">' . $this->t('Experimental') . '</span>';
+    $beta_label = ' <span class="gin-beta-flag">' . $this->t('Beta') . '</span>';
+    $new_label = ' <span class="gin-new-flag">' . $this->t('New') . '</span>';
 
     $form['enable_darkmode'] = [
       '#type' => 'radios',

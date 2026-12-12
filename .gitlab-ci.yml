@@ -36,6 +36,8 @@ variables:
   OPT_IN_TEST_NEXT_MINOR: 0
   OPT_IN_TEST_NEXT_MAJOR: 0
   RUN_JOB_UPGRADE_STATUS: 0
+  # Deprecations that need a follow-up, see .deprecation-ignore.txt.
+  DRUPAL_DEPRECATION_FILTER_CONFIG: '{"projectIgnoreFile":"$CI_PROJECT_DIR/.deprecation-ignore.txt"}'
 
 frontend:
   stage: build
