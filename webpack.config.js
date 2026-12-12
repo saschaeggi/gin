@@ -246,6 +246,7 @@ module.exports = {
           sizes: false
         },
         svgo: {
+          floatPrecision: 2,
           plugins: [
             {
               name: 'removeAttrs',
