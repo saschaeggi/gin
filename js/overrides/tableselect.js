@@ -43,6 +43,18 @@
       selectNone: Drupal.t('Deselect all rows in this table'),
     };
     const updateSelectAll = function (state) {
+      const $ginStickyCheckbox = $table
+        .parents('.gin-table-scroll-wrapper')
+        .prev('table.gin--sticky-table-header')
+        .find('th.select-all input[type="checkbox"]');
+
+      $ginStickyCheckbox.each(function () {
+        Drupal.tableSelectLabel(
+          this,
+          state ? strings.selectNone : strings.selectAll,
+        );
+      });
+
       // Update table's select-all checkbox (and sticky header's if available).
       $table
         .parents('.gin-table-scroll-wrapper')
@@ -53,8 +65,8 @@
           const $checkbox = $(this);
           const stateChanged = $checkbox.prop('checked') !== state;
 
-          $checkbox.attr(
-            'title',
+          Drupal.tableSelectLabel(
+            this,
             state ? strings.selectNone : strings.selectAll,
           );
 
@@ -65,11 +77,7 @@
             $checkbox.prop('checked', state).trigger('change');
 
             // Update status in Gin sticky table header.
-            $table
-              .parents('.gin-table-scroll-wrapper')
-              .prev('table.gin--sticky-table-header')
-              .find('th.select-all input[type="checkbox"]')
-              .prop('checked', state);
+            $ginStickyCheckbox.prop('checked', state);
           }
         });
     };
@@ -147,6 +155,34 @@
     // If all checkboxes are checked on page load, make sure the select-all one
     // is checked too, otherwise keep unchecked.
     updateSelectAll(checkboxes.length === checkboxes.filter(':checked').length);
+  };
+
+  let selectAllCount = 0;
+
+  /**
+   * Sets a visually hidden label on a select-all checkbox.
+   *
+   * @param {HTMLInputElement} checkbox
+   *   The select-all checkbox.
+   * @param {string} text
+   *   The label text.
+   */
+  Drupal.tableSelectLabel = function (checkbox, text) {
+    if (!checkbox.id) {
+      selectAllCount += 1;
+      checkbox.id = `gin-select-all-${selectAllCount}`;
+    }
+    let label = Array.from(checkbox.parentNode.querySelectorAll('label')).find(
+      (element) => element.htmlFor === checkbox.id,
+    );
+    if (!label) {
+      label = document.createElement('label');
+      label.className = 'visually-hidden';
+      label.htmlFor = checkbox.id;
+      checkbox.after(label);
+    }
+    label.textContent = text;
+    checkbox.removeAttribute('title');
   };
 
   /**
