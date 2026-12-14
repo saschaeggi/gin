@@ -5,7 +5,9 @@
   --gin-toolbar-height: 48px;
   --gin-toolbar-secondary-height: 48px;
   --gin-scroll-offset: 72px;
-  --gin-toolbar-y-offset: var(--gin-toolbar-height);
+  // The control bar on small screens is not fixed, so nothing is pinned above
+  // sticky elements.
+  --gin-toolbar-y-offset: 0px; // Needs px to work in calc() functions.
   --gin-toolbar-x-offset: 0px; // Needs px to work in calc() functions.
   --gin-sticky-offset: 0px; // Needs px to work in calc() functions.
   --gin-icon-size-toolbar: 20px;
@@ -15,6 +17,10 @@
     --gin-toolbar-secondary-height: 52px;
     --gin-toolbar-x-offset: var(--drupal-displace-offset-left, 64px);
     --gin-scroll-offset: 130px;
+  }
+
+  // Core fixes the top bar from 64rem (1024px) only.
+  @include mq(large) {
     --gin-sticky-offset: var(--gin-height-sticky);
   }
 }

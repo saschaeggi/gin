@@ -1,9 +1,19 @@
 ((Drupal, once) => {
   Drupal.behaviors.ginCoreNavigation = {
     attach: context => {
-      Drupal.ginCoreNavigation.initKeyboardShortcut(context);
+      Drupal.ginCoreNavigation.initKeyboardShortcut(context), Drupal.ginCoreNavigation.initStickyOffset(context);
     }
   }, Drupal.ginCoreNavigation = {
+    initStickyOffset: function(context) {
+      once("ginTopBarStickyOffset", ".gin--navigation-top-bar", context).forEach((bar => {
+        const root = document.documentElement, update = () => {
+          root.style.removeProperty("--gin-sticky-offset");
+          const offset = parseFloat(getComputedStyle(root).getPropertyValue("--gin-sticky-offset")) || 0, height = Math.ceil(bar.getBoundingClientRect().height);
+          offset > 0 && height > offset && root.style.setProperty("--gin-sticky-offset", `${height}px`);
+        };
+        new ResizeObserver(update).observe(bar), update();
+      }));
+    },
     initKeyboardShortcut: function(context) {
       once("ginToolbarKeyboardShortcut", ".admin-toolbar__expand-button", context).forEach((() => {
         document.addEventListener("keydown", (e => {

@@ -2,7 +2,7 @@
   --gin-toolbar-height: 48px;
   --gin-toolbar-secondary-height: 48px;
   --gin-scroll-offset: 72px;
-  --gin-toolbar-y-offset: var(--gin-toolbar-height);
+  --gin-toolbar-y-offset: 0px;
   --gin-toolbar-x-offset: 0px;
   --gin-sticky-offset: 0px;
   --gin-icon-size-toolbar: 20px;
@@ -14,6 +14,11 @@
     --gin-toolbar-secondary-height: 52px;
     --gin-toolbar-x-offset: var(--drupal-displace-offset-left, 64px);
     --gin-scroll-offset: 130px;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
     --gin-sticky-offset: var(--gin-height-sticky);
   }
 }
