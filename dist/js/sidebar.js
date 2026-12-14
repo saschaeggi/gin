@@ -14,9 +14,12 @@
             window.innerWidth >= 1024 && ("true" === localStorage.getItem(storageDesktop) ? this.showSidebar() : this.collapseSidebar()), 
             document.addEventListener("keydown", (e => {
               e.defaultPrevented || e.target.matches("input, textarea, select") || e.target.isContentEditable || !0 === e.altKey && "KeyS" === e.code && this.toggleSidebar();
-            })), new ResizeObserver((entries => {
-              for (let entry of entries) Drupal.debounce(this.handleResize(entry.contentRect), 150);
-            })).observe(document.querySelector("html")), this.resizeInit();
+            }));
+            let lastWidth = null;
+            new ResizeObserver(Drupal.debounce((entries => {
+              const {contentRect} = entries[entries.length - 1], crossedBreakpoint = null === lastWidth || lastWidth < 1024 != contentRect.width < 1024;
+              lastWidth = contentRect.width, crossedBreakpoint && this.handleResize(contentRect);
+            }), 150)).observe(document.querySelector("html")), this.resizeInit();
           })), once("ginSidebarToggle", ".meta-sidebar__trigger", context).forEach((el => el.addEventListener("click", (e => {
             e.preventDefault(), this.removeInlineStyles(), this.toggleSidebar();
           })))), once("ginSidebarClose", ".meta-sidebar__close, .meta-sidebar__overlay", context).forEach((el => el.addEventListener("click", (e => {
@@ -31,7 +34,7 @@
         showSidebar: function() {
           const chooseStorage = (arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window.innerWidth) < 1024 ? "Drupal.gin.sidebarExpanded.mobile" : storageDesktop, hideLabel = Drupal.t("Hide sidebar panel"), sidebarTrigger = document.querySelector(".meta-sidebar__trigger");
           null !== sidebarTrigger && (sidebarTrigger.querySelector("span").innerHTML = hideLabel, 
-          sidebarTrigger.setAttribute("title", hideLabel), sidebarTrigger.nextSibling && (sidebarTrigger.nextSibling.innerHTML = hideLabel), 
+          sidebarTrigger.nextSibling && (sidebarTrigger.nextSibling.innerHTML = hideLabel), 
           sidebarTrigger.setAttribute("aria-expanded", "true"), sidebarTrigger.classList.add("is-active"), 
           document.body.setAttribute("data-meta-sidebar", "open"), localStorage.setItem(chooseStorage, "true"), 
           window.innerWidth < 1280 && (Drupal.ginCoreNavigation?.collapseToolbar(), "vertical" === toolbarVariant ? Drupal.ginToolbar.collapseToolbar() : "new" === toolbarVariant && Drupal.behaviors.ginNavigation?.collapseSidebar()));
@@ -39,7 +42,7 @@
         collapseSidebar: function() {
           const chooseStorage = (arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window.innerWidth) < 1024 ? "Drupal.gin.sidebarExpanded.mobile" : storageDesktop, showLabel = Drupal.t("Show sidebar panel"), sidebarTrigger = document.querySelector(".meta-sidebar__trigger");
           null !== sidebarTrigger && (sidebarTrigger.querySelector("span").innerHTML = showLabel, 
-          sidebarTrigger.setAttribute("title", showLabel), sidebarTrigger.nextSibling && (sidebarTrigger.nextSibling.innerHTML = showLabel), 
+          sidebarTrigger.nextSibling && (sidebarTrigger.nextSibling.innerHTML = showLabel), 
           sidebarTrigger.setAttribute("aria-expanded", "false"), sidebarTrigger.classList.remove("is-active"), 
           document.body.setAttribute("data-meta-sidebar", "closed"), localStorage.setItem(chooseStorage, "false"));
         },

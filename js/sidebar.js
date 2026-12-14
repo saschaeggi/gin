@@ -51,12 +51,17 @@
           }
         });
 
-        // Resize observer.
-        const resizeHandler = new ResizeObserver(entries => {
-          for (let entry of entries) {
-            Drupal.debounce(this.handleResize(entry.contentRect), 150);
+        // Resize observer. Only react when the breakpoint is crossed, so a
+        // height change does not re-apply a state saved by another tab.
+        let lastWidth = null;
+        const resizeHandler = new ResizeObserver(Drupal.debounce(entries => {
+          const { contentRect } = entries[entries.length - 1];
+          const crossedBreakpoint = lastWidth === null || (lastWidth < breakpoint) !== (contentRect.width < breakpoint);
+          lastWidth = contentRect.width;
+          if (crossedBreakpoint) {
+            this.handleResize(contentRect);
           }
-        });
+        }, 150));
         resizeHandler.observe(document.querySelector('html'));
 
         // Init resizable sidebar.
@@ -99,7 +104,6 @@
       }
 
       sidebarTrigger.querySelector('span').innerHTML = hideLabel;
-      sidebarTrigger.setAttribute('title', hideLabel);
       if (sidebarTrigger.nextSibling) {
         sidebarTrigger.nextSibling.innerHTML = hideLabel;
       }
@@ -132,7 +136,6 @@
       }
 
       sidebarTrigger.querySelector('span').innerHTML = showLabel;
-      sidebarTrigger.setAttribute('title', showLabel);
       if (sidebarTrigger.nextSibling) {
         sidebarTrigger.nextSibling.innerHTML = showLabel;
       }
