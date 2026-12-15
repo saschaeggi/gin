@@ -225,6 +225,8 @@ gin_media_embed_ckeditor_theme:
 webform_ui:
   js:
     js/overrides/webform_ui.js: { minified: false }
+  dependencies:
+    - core/drupal
 
 # Components
 
