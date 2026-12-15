@@ -22,10 +22,10 @@
 #}
 
 {# JS fix #}
-{% include '@gin/navigation/fix-toolbar-js-error.html.twig' ignore missing with {
+{{ include('@gin/navigation/fix-toolbar-js-error.html.twig', {
   toolbar_variant,
   core_navigation,
-} %}
+}, ignore_missing: true) }}
 
 {# Prevent duplicate ids by using secondary tabs and trays when provided. #}
 {% if _context['#secondary']['tabs'] %}

@@ -16,12 +16,12 @@
 <aside {{ attributes.addClass('top-bar gin--navigation-top-bar').setAttribute('data-drupal-admin-styles', '').setAttribute('aria-labelledby', 'top-bar__title') }}>
   <h3 id="top-bar__title" class="visually-hidden">{{ 'Administrative top bar'|t }}</h3>
   <div class="top-bar__content">
-    {% include '@navigation/toolbar-button.html.twig' ignore missing with {
+    {{ include('@navigation/toolbar-button.html.twig', {
       attributes: create_attribute({'aria-expanded': 'false', 'aria-controls': 'admin-toolbar'}),
       icon: 'burger',
       text: 'Expand sidebar'|t,
       extra_classes: 'top-bar__burger',
-    } only %}
+    }, with_context: false, ignore_missing: true) }}
     <div class="top-bar__tools">
       {%- if gin_breadcrumbs -%}
         {{ gin_breadcrumbs }}
