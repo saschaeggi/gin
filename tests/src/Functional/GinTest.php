@@ -70,6 +70,44 @@ class GinTest extends BrowserTestBase {
   }
 
   /**
+   * Tests a module turning the html attributes into an Attribute object.
+   */
+  public function testHtmlAttributesAsAttributeObject(): void {
+    \Drupal::service('module_installer')->install(['gin_attributes_test']);
+
+    $this->drupalGet('/admin/content');
+    $this->assertSession()->statusCodeEquals(200);
+    $this->assertSession()->elementExists('css', 'body.gin-attributes-test[data-gin-accent="blue"]');
+  }
+
+  /**
+   * Tests IMCE page detection when attributes are an Attribute object.
+   */
+  public function testImcePageWithAttributeObject(): void {
+    \Drupal::state()->set('gin_attributes_test.class', 'imce-page');
+    \Drupal::service('module_installer')->install(['gin_attributes_test']);
+
+    $this->drupalGet('/admin/content');
+    $this->assertSession()->statusCodeEquals(200);
+    $this->assertSession()->elementExists('css', 'body.imce-page');
+    $this->assertSession()->elementNotExists('css', 'body[data-gin-accent]');
+  }
+
+  /**
+   * Tests IMCE page detection when attributes are a plain array.
+   */
+  public function testImcePageWithArray(): void {
+    \Drupal::state()->set('gin_attributes_test.class', 'imce-page');
+    \Drupal::state()->set('gin_attributes_test.as_object', FALSE);
+    \Drupal::service('module_installer')->install(['gin_attributes_test']);
+
+    $this->drupalGet('/admin/content');
+    $this->assertSession()->statusCodeEquals(200);
+    $this->assertSession()->elementExists('css', 'body.imce-page');
+    $this->assertSession()->elementNotExists('css', 'body[data-gin-accent]');
+  }
+
+  /**
    * Tests Darkmode setting.
    */
   public function testDarkModeSetting() {

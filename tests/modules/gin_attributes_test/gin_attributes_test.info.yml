@@ -1,0 +1,6 @@
+name: 'Gin attributes test'
+type: module
+description: 'Replaces the html attributes with an Attribute object, as some modules do.'
+package: Testing
+hidden: true
+core_version_requirement: ^11.2
