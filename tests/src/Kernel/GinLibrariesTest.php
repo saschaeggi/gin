@@ -6,6 +6,7 @@ namespace Drupal\Tests\gin\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * Tests the Gin library definitions.
@@ -26,6 +27,27 @@ final class GinLibrariesTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->container->get('theme_installer')->install(['gin']);
+  }
+
+  /**
+   * Tests that libraries whose scripts use Drupal pull in core/drupal.
+   *
+   * @see https://git.drupalcode.org/project/gin/-/work_items/3598645
+   */
+  #[TestWith(['gin/gin_description_toggle'])]
+  #[TestWith(['gin/core_navigation'])]
+  #[TestWith(['gin/gin_horizontal_toolbar'])]
+  #[TestWith(['gin/gin_classic_toolbar'])]
+  #[TestWith(['gin/escape_admin'])]
+  #[TestWith(['gin/settings'])]
+  #[TestWith(['gin/tooltip'])]
+  #[TestWith(['gin/more_actions'])]
+  #[TestWith(['gin/ckeditor'])]
+  public function testLibraryDependsOnDrupal(string $library): void {
+    $libraries = $this->container->get('library.dependency_resolver')
+      ->getLibrariesWithDependencies([$library]);
+
+    $this->assertContains('core/drupal', $libraries);
   }
 
   /**

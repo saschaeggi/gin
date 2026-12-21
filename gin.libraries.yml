@@ -79,6 +79,7 @@ core_navigation:
     - gin/breadcrumb
     - gin/settings_tray
     - gin/settings_tray_edit
+    - core/drupal
 
 core_navigation_without_topbar:
   css:
@@ -126,6 +127,7 @@ gin_horizontal_toolbar:
     - gin/breadcrumb
     - gin/settings_tray
     - gin/settings_tray_edit
+    - core/drupal
     - core/once
 
 gin_classic_toolbar:
@@ -143,6 +145,7 @@ gin_classic_toolbar:
     - gin/contextual_links
     - gin/breadcrumb
     - gin/settings_tray_edit
+    - core/drupal
     - core/once
 
 # Accent
@@ -173,11 +176,14 @@ gin_description_toggle:
       dist/css/components/description_toggle.css: { minified: false }
   js:
     dist/js/description_toggle.js: { minified: false }
+  dependencies:
+    - core/drupal
 
 escape_admin:
   js:
     dist/js/escape_admin.js: { minified: false }
   dependencies:
+    - core/drupal
     - core/once
 
 messages:
@@ -254,6 +260,7 @@ settings:
     component:
       dist/css/components/settings.css: { minified: false }
   dependencies:
+    - core/drupal
     - core/drupalSettings
 
 tableselect:
@@ -281,6 +288,7 @@ tooltip:
       dist/css/components/tooltip.css: { minified: false }
   dependencies:
     - gin/floating-ui
+    - core/drupal
     - core/once
 
 status:
@@ -295,6 +303,7 @@ more_actions:
     layout:
       dist/css/components/more_actions.css: { minified: false }
   dependencies:
+    - core/drupal
     - core/once
 
 edit_form:
@@ -324,6 +333,7 @@ ckeditor:
     theme:
       dist/css/components/ckeditor.css: { minified: false }
   dependencies:
+    - core/drupal
     - core/drupalSettings
     - core/once
 
