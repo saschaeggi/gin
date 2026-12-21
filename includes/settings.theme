@@ -67,6 +67,15 @@ function gin_form_system_theme_settings_alter(&$form, FormStateInterface $form_s
     $form['#submit'][] = '_gin_form_system_theme_settings_form_submit';
   }
 
+  /*
+   * //////////////////////////
+   * Switch to Default Admin.
+   * * ////////////////////////
+   */
+  if (($form['config_key']['#value'] ?? NULL) === 'gin.settings' && _gin_default_admin_switch_access()) {
+    _gin_default_admin_switch_settings_form($form, $form_state);
+  }
+
   // Attach custom library.
   $form['#attached']['library'][] = 'gin/settings';
 }

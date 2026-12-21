@@ -1,0 +1,6 @@
+name: 'Gin Default Admin switch test sub-theme'
+type: theme
+description: 'A Gin sub-theme that blocks the switch to Default Admin.'
+core_version_requirement: ^11.2
+base theme: gin
+hidden: true

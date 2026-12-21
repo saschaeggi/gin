@@ -1,0 +1,8 @@
+name: 'Gin Default Admin switch test Toolbar dependent'
+type: module
+description: 'Depends on Toolbar, so that the switch to Default Admin cannot uninstall Toolbar alone.'
+package: Testing
+core_version_requirement: ^11.2
+hidden: true
+dependencies:
+  - drupal:toolbar

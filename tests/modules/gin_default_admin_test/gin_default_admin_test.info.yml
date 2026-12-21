@@ -1,0 +1,6 @@
+name: 'Gin Default Admin switch test'
+type: module
+description: 'Implements the Gin hooks for the switch to Default Admin in tests.'
+package: Testing
+core_version_requirement: ^11.2
+hidden: true

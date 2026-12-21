@@ -1,0 +1,206 @@
+<?php
+
+/**
+ * @file
+ * default_admin.theme
+ */
+
+use Drupal\Core\Batch\BatchBuilder;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\gin\DefaultAdminSwitch;
+
+/**
+ * Checks whether the current user may switch to Default Admin.
+ *
+ * The switch installs and uninstalls extensions, so it needs both
+ * permissions.
+ */
+function _gin_default_admin_switch_access(): bool {
+  $account = \Drupal::currentUser();
+  return DefaultAdminSwitch::isSupported()
+    && $account->hasPermission('administer themes')
+    && $account->hasPermission('administer modules');
+}
+
+/**
+ * Adds the switch to Default Admin to Gin's theme settings form.
+ */
+function _gin_default_admin_switch_settings_form(array &$form, FormStateInterface $form_state): void {
+  /** @var \Drupal\gin\DefaultAdminSwitch $switch */
+  $switch = \Drupal::classResolver(DefaultAdminSwitch::class);
+  $defaults = $switch->getDefaultOptions();
+  $report = $switch->preflight($defaults);
+  $module_handler = \Drupal::moduleHandler();
+  $module_list = \Drupal::service('extension.list.module');
+
+  $form['gin_default_admin'] = [
+    '#type' => 'details',
+    '#id' => 'gin-default-admin',
+    '#title' => t('Switch to Default Admin'),
+    '#open' => TRUE,
+    '#tree' => TRUE,
+    '#weight' => -10,
+    '#after_build' => ['_gin_default_admin_switch_after_build'],
+  ];
+  $element = &$form['gin_default_admin'];
+  $element['description'] = [
+    '#type' => 'html_tag',
+    '#tag' => 'p',
+    '#value' => $module_handler->moduleExists('gin_toolbar')
+      ? t('Default Admin, the administration theme in Drupal core, succeeds Gin. The switch installs Default Admin, copies the Gin settings, blocks and user settings, makes it the administration theme, and uninstalls Gin Toolbar and Gin.')
+      : t('Default Admin, the administration theme in Drupal core, succeeds Gin. The switch installs Default Admin, copies the Gin settings, blocks and user settings, makes it the administration theme, and uninstalls Gin.'),
+  ];
+  if ($report['blockers']) {
+    $element['blockers'] = [
+      '#theme' => 'item_list',
+      '#title' => t('The switch is blocked'),
+      '#items' => $report['blockers'],
+    ];
+  }
+  $element['warnings'] = [
+    '#theme' => 'item_list',
+    '#title' => t('Before you switch'),
+    '#items' => $report['warnings'],
+  ];
+
+  // Navigation.
+  $navigation_installed = $module_handler->moduleExists('navigation');
+  $toolbar_installed = $module_handler->moduleExists('toolbar');
+  $dependents = $switch->getToolbarDependents();
+  $toolbar_description = $dependents
+    ? t('Toolbar, which is deprecated, is uninstalled only if the modules that depend on it are uninstalled too.')
+    : t('Toolbar, which is deprecated, is uninstalled.');
+  if (!$navigation_installed) {
+    $description = [t('Installs Navigation, the sidebar navigation in Drupal core, and grants its permission to every role that may use Toolbar.')];
+    $missing = array_filter(['block', 'file', 'layout_builder'], static fn (string $module): bool => !$module_handler->moduleExists($module));
+    if ($missing) {
+      $description[] = t('These modules come along: %modules.', [
+        '%modules' => implode(', ', array_map([$module_list, 'getName'], $missing)),
+      ]);
+    }
+    if ($toolbar_installed) {
+      $description[] = $toolbar_description;
+    }
+    $element['navigation'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Switch to Navigation'),
+      '#description' => ['#markup' => implode(' ', $description)],
+      '#default_value' => $defaults['navigation'],
+    ];
+  }
+  elseif ($toolbar_installed) {
+    $element['navigation'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Uninstall Toolbar'),
+      '#description' => ['#markup' => implode(' ', [t('Navigation is installed already.'), $toolbar_description])],
+      '#default_value' => $defaults['navigation'],
+    ];
+  }
+  if (isset($element['navigation']) && $dependents) {
+    $description = t('Toolbar can only be uninstalled together with the modules that depend on it. Without this, Toolbar stays installed.');
+    if (isset($dependents['admin_toolbar_tools'])) {
+      $description .= ' ' . t('Navigation Extra Tools (navigation_extra_tools) replaces Admin Toolbar Extra Tools.');
+    }
+    $element['uninstall_toolbar_dependents'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Also uninstall %modules', ['%modules' => implode(', ', $dependents)]),
+      '#description' => ['#markup' => $description],
+      '#default_value' => $defaults['uninstall_toolbar_dependents'],
+      '#states' => [
+        'visible' => [
+          ':input[name="gin_default_admin[navigation]"]' => ['checked' => TRUE],
+        ],
+      ],
+    ];
+  }
+
+  // Claro.
+  if (\Drupal::service('theme_handler')->themeExists('claro')) {
+    $claro_reason = $switch->getClaroKeepReason();
+    $element['uninstall_claro'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Uninstall Claro'),
+      '#description' => $claro_reason ?? t('Gin uses Claro as its base theme. Default Admin does not need it.'),
+      '#default_value' => $defaults['uninstall_claro'],
+      '#disabled' => $claro_reason !== NULL,
+    ];
+  }
+
+  $element['switch'] = [
+    '#type' => 'submit',
+    '#value' => t('Switch now'),
+    '#name' => 'gin_default_admin_switch',
+    '#button_type' => 'primary',
+    '#disabled' => (bool) $report['blockers'],
+    '#submit' => ['_gin_default_admin_switch_submit'],
+    '#limit_validation_errors' => [['gin_default_admin']],
+  ];
+
+  $element['show_notice'] = [
+    '#type' => 'checkbox',
+    '#title' => t('Show the notice about Default Admin on administration pages'),
+    '#description' => t('Applies to this environment only.'),
+    '#default_value' => !\Drupal::state()->get(DefaultAdminSwitch::NOTICE_DISMISSED_STATE),
+  ];
+
+  // Handlers added here run before the form's own submit handler.
+  $form['#submit'][] = '_gin_default_admin_notice_settings_submit';
+}
+
+/**
+ * After build callback: keeps the switch section out of gin.settings.
+ *
+ * The clean value keys are not cached with the form, so they are added after
+ * every build.
+ */
+function _gin_default_admin_switch_after_build(array $element, FormStateInterface $form_state): array {
+  $form_state->addCleanValueKey('gin_default_admin');
+  return $element;
+}
+
+/**
+ * Submit handler: stores whether the notice about Default Admin is shown.
+ */
+function _gin_default_admin_notice_settings_submit(array &$form, FormStateInterface $form_state): void {
+  $dismissed = !$form_state->getValue(['gin_default_admin', 'show_notice']);
+  $state = \Drupal::state();
+  if ($dismissed !== (bool) $state->get(DefaultAdminSwitch::NOTICE_DISMISSED_STATE)) {
+    $state->set(DefaultAdminSwitch::NOTICE_DISMISSED_STATE, $dismissed);
+    \Drupal::service('cache_tags.invalidator')->invalidateTags([DefaultAdminSwitch::NOTICE_CACHE_TAG]);
+  }
+}
+
+/**
+ * Submit handler: starts the switch to Default Admin.
+ */
+function _gin_default_admin_switch_submit(array &$form, FormStateInterface $form_state): void {
+  $values = $form_state->getValue('gin_default_admin');
+  $options = [
+    'navigation' => !empty($values['navigation']),
+    'uninstall_toolbar_dependents' => !empty($values['uninstall_toolbar_dependents']),
+    'uninstall_claro' => !empty($values['uninstall_claro']),
+  ];
+  /** @var \Drupal\gin\DefaultAdminSwitch $switch */
+  $switch = \Drupal::classResolver(DefaultAdminSwitch::class);
+  if ($blockers = $switch->preflight($options)['blockers']) {
+    foreach ($blockers as $blocker) {
+      \Drupal::messenger()->addError($blocker);
+    }
+    return;
+  }
+  // The first pass installs Default Admin. Running it in this request, which
+  // only redirects, lets every batch request start with the hook services of
+  // Default Admin in the container, so they can render pages with it.
+  $sandbox = [];
+  $switch->run($options, $sandbox);
+  $builder = (new BatchBuilder())
+    ->setTitle(t('Switching to Default Admin'))
+    ->setFile(\Drupal::service('extension.list.theme')->getPath('gin') . '/includes/default_admin_switch.inc')
+    ->addOperation('_gin_default_admin_switch_batch_operation', [$options, $sandbox])
+    ->setFinishCallback('_gin_default_admin_switch_batch_finished');
+  batch_set($builder->toArray());
+  // Render the batch pages with Default Admin, not with the theme of this
+  // page: Gin is uninstalled while the batch runs. batch_process() keeps this.
+  $batch = &batch_get();
+  $batch['theme'] = 'default_admin';
+}

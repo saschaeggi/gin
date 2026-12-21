@@ -1,0 +1,6 @@
+name: 'Gin Default Admin switch test companion'
+type: module
+description: 'Stands in for a Gin companion module that the switch to Default Admin uninstalls.'
+package: Testing
+core_version_requirement: ^11.2
+hidden: true
