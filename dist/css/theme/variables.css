@@ -189,6 +189,16 @@
   --gin-spacing-density-xxxl: 4rem;
 }
 
+:root {
+  --gin-overlay-bg: var(--gin-bg-layer2);
+  --gin-overlay-opacity: .9;
+}
+
+[data-gin-overlay=dark] {
+  --gin-overlay-bg: #000;
+  --gin-overlay-opacity: .7;
+}
+
 .gin--dark-mode {
   --gin-color-title: #fff;
   --gin-color-text: #d2d3d3;

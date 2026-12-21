@@ -200,8 +200,8 @@ ul.paragraphs-add-dialog-list {
 }
 
 .ui-widget-overlay {
-  opacity: .9;
-  background: var(--gin-bg-layer2);
+  opacity: var(--gin-overlay-opacity, .9);
+  background: var(--gin-overlay-bg, var(--gin-bg-layer2));
 }
 
 .views-ui-dialog {

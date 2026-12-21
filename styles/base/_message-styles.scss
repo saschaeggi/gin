@@ -1,0 +1,154 @@
+// Message style theme setting.
+//
+// "gin" keeps the styles in base/_messages.scss. "drupal" and "bootstrap"
+// restyle them here. The setting is an attribute on <body>; these rules sit
+// after the :where() wrapper in gin.scss so they win over the Gin defaults.
+
+[data-gin-messages=drupal],
+[data-gin-messages=bootstrap] {
+  .messages {
+    color: var(--gin-message-fg);
+    background: var(--gin-message-bg);
+    border-color: var(--gin-message-border);
+    border-style: solid;
+    box-shadow: none;
+
+    a,
+    a:active {
+      color: var(--gin-message-link);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: var(--gin-message-link-hover);
+    }
+
+    .messages__header::before {
+      background-color: var(--gin-message-icon);
+    }
+
+    .button--dismiss {
+      .icon-close {
+        background-color: var(--gin-message-fg);
+
+        @media (forced-colors: active) {
+          background-color: buttonBorder;
+        }
+      }
+
+      &:hover:not(:focus) {
+        border-color: var(--gin-message-fg) !important;
+      }
+
+      // Keep Gin's focus look: the X turns light on the accent color.
+      &:focus .icon-close {
+        background-color: var(--gin-bg-app);
+
+        @media (forced-colors: active) {
+          background-color: buttonBorder;
+        }
+      }
+    }
+
+    table {
+      tr {
+        border-block-color: var(--gin-message-border);
+      }
+
+      th {
+        background: transparent;
+        color: var(--gin-message-fg);
+      }
+
+      td {
+        color: var(--gin-message-fg);
+      }
+    }
+  }
+}
+
+// Drupal: the look of Claro, Drupal core's admin theme.
+[data-gin-messages=drupal] .messages {
+  --gin-message-fg: #fff;
+  --gin-message-bg: #353641;
+  --gin-message-border: #353641;
+  --gin-message-icon: #fff;
+  --gin-message-link: #ffd23f;
+  --gin-message-link-hover: #fff;
+  border-width: 0;
+  border-inline-start-width: .3125rem;
+  border-radius: 2px;
+
+  &.messages--status {
+    --gin-message-border: #42a877;
+    --gin-message-icon: #42a877;
+  }
+
+  &.messages--warning {
+    --gin-message-border: #e0ac00;
+    --gin-message-icon: #e0ac00;
+  }
+
+  &.messages--error {
+    --gin-message-border: #e34f4f;
+    --gin-message-icon: #e34f4f;
+  }
+}
+
+// Bootstrap: the colors of Bootstrap 5 alerts.
+[data-gin-messages=bootstrap] .messages {
+  --gin-message-fg: #055160;
+  --gin-message-bg: #cff4fc;
+  --gin-message-border: #9eeaf9;
+  --gin-message-icon: var(--gin-message-fg);
+  --gin-message-link: var(--gin-message-fg);
+  --gin-message-link-hover: var(--gin-message-fg);
+  border-width: 1px;
+  border-radius: .375rem;
+
+  a {
+    font-weight: var(--gin-font-weight-bold);
+  }
+
+  &.messages--status {
+    --gin-message-fg: #0a3622;
+    --gin-message-bg: #d1e7dd;
+    --gin-message-border: #a3cfbb;
+  }
+
+  &.messages--warning {
+    --gin-message-fg: #664d03;
+    --gin-message-bg: #fff3cd;
+    --gin-message-border: #ffe69c;
+  }
+
+  &.messages--error {
+    --gin-message-fg: #58151c;
+    --gin-message-bg: #f8d7da;
+    --gin-message-border: #f1aeb5;
+  }
+}
+
+.gin--dark-mode [data-gin-messages=bootstrap] .messages {
+  --gin-message-fg: #6edff6;
+  --gin-message-bg: #032830;
+  --gin-message-border: #087990;
+
+  &.messages--status {
+    --gin-message-fg: #75b798;
+    --gin-message-bg: #051b11;
+    --gin-message-border: #0f5132;
+  }
+
+  &.messages--warning {
+    --gin-message-fg: #ffda6a;
+    --gin-message-bg: #332701;
+    --gin-message-border: #997404;
+  }
+
+  &.messages--error {
+    --gin-message-fg: #ea868f;
+    --gin-message-bg: #2c0b0e;
+    --gin-message-border: #842029;
+  }
+}

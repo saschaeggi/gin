@@ -23,6 +23,16 @@ class GinSettings implements ContainerInjectionInterface {
   use StringTranslationTrait;
 
   /**
+   * The values allowed for the overlay color setting.
+   */
+  public const OVERLAY_COLORS = ['light', 'dark'];
+
+  /**
+   * The values allowed for the message style setting.
+   */
+  public const MESSAGE_STYLES = ['gin', 'drupal', 'bootstrap'];
+
+  /**
    * Per-request cache of userOverrideEnabled(), keyed by user ID.
    *
    * Static because the class is instantiated through the class resolver, not
@@ -429,6 +439,31 @@ class GinSettings implements ContainerInjectionInterface {
         'default' => $this->t('Default'),
         'medium' => $this->t('Compact'),
         'small' => $this->t('Narrow'),
+      ],
+    ];
+
+    // Overlay color setting.
+    $form['overlay_color'] = [
+      '#type' => 'radios',
+      '#title' => $this->t('Overlay color'),
+      '#description' => $this->t('Changes the color of the layer behind dialogs and the mobile sidebar.'),
+      '#default_value' => ($account ? $this->get('overlay_color', $account) : $this->getDefault('overlay_color')) ?? 'light',
+      '#options' => [
+        'light' => $this->t('Light (Default)'),
+        'dark' => $this->t('Dark'),
+      ],
+    ];
+
+    // Message style setting.
+    $form['message_style'] = [
+      '#type' => 'radios',
+      '#title' => $this->t('Message style'),
+      '#description' => $this->t('Changes the look of status, warning and error messages.'),
+      '#default_value' => ($account ? $this->get('message_style', $account) : $this->getDefault('message_style')) ?? 'gin',
+      '#options' => [
+        'gin' => $this->t('Gin (Default)'),
+        'drupal' => $this->t('Drupal (Claro)'),
+        'bootstrap' => $this->t('Bootstrap'),
       ],
     ];
 

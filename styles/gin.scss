@@ -44,3 +44,6 @@
   @import "base/permissions";
   @import "base/taxonomy";
 }
+
+// Message style setting, after the wrapper above so it wins.
+@import "base/message-styles";

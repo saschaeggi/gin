@@ -48,6 +48,13 @@ function gin_preprocess_html(&$variables) {
     // Set layout density.
     $variables['attributes']['data-gin-layout-density'] = $settings->get('layout_density');
 
+    // Set overlay color and message style. A value that is not one of the
+    // options falls back to the default.
+    $overlay_color = $settings->get('overlay_color');
+    $variables['attributes']['data-gin-overlay'] = in_array($overlay_color, GinSettings::OVERLAY_COLORS, TRUE) ? $overlay_color : 'light';
+    $message_style = $settings->get('message_style');
+    $variables['attributes']['data-gin-messages'] = in_array($message_style, GinSettings::MESSAGE_STYLES, TRUE) ? $message_style : 'gin';
+
     // Edit form? Use the new Gin Edit form layout.
     if (\Drupal::classResolver(GinContentFormHelper::class)->isContentForm()) {
       $variables['attributes']['class'][] = 'gin--edit-form';

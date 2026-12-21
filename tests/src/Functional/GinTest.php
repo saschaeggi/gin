@@ -148,6 +148,100 @@ class GinTest extends BrowserTestBase {
   }
 
   /**
+   * Tests the defaults of the Overlay color and Message style settings.
+   *
+   * @see https://git.drupalcode.org/project/gin/-/work_items/3598654
+   */
+  public function testOverlayAndMessageStyleDefaults(): void {
+    $this->drupalGet('/admin/content');
+    $this->assertSession()->statusCodeEquals(200);
+    $this->assertSession()->elementExists('css', 'body[data-gin-overlay="light"][data-gin-messages="gin"]');
+
+    $this->drupalGet('/admin/appearance/settings/gin');
+    $this->assertSession()->fieldValueEquals('overlay_color', 'light');
+    $this->assertSession()->fieldValueEquals('message_style', 'gin');
+  }
+
+  /**
+   * Tests saving the Overlay color and Message style settings.
+   *
+   * @see https://git.drupalcode.org/project/gin/-/work_items/3598654
+   */
+  public function testOverlayAndMessageStyleSettings(): void {
+    foreach (['drupal', 'bootstrap', 'gin'] as $message_style) {
+      $overlay_color = $message_style === 'gin' ? 'light' : 'dark';
+      $this->drupalGet('/admin/appearance/settings/gin');
+      $this->submitForm([
+        'overlay_color' => $overlay_color,
+        'message_style' => $message_style,
+      ], 'Save configuration');
+
+      $this->assertSession()->statusMessageContains('The configuration options have been saved.', 'status');
+      $this->assertSame($overlay_color, $this->config('gin.settings')->get('overlay_color'));
+      $this->assertSame($message_style, $this->config('gin.settings')->get('message_style'));
+      $this->assertSession()->fieldValueEquals('overlay_color', $overlay_color);
+      $this->assertSession()->fieldValueEquals('message_style', $message_style);
+      $this->assertSession()->elementExists('css', 'body[data-gin-overlay="' . $overlay_color . '"][data-gin-messages="' . $message_style . '"]');
+    }
+  }
+
+  /**
+   * Tests the fallback for missing and unknown setting values.
+   *
+   * Sites installed before the settings existed have no value for them, and
+   * a value that is not one of the options must not reach the page.
+   *
+   * @see https://git.drupalcode.org/project/gin/-/work_items/3598654
+   */
+  public function testOverlayAndMessageStyleFallback(): void {
+    $this->config('gin.settings')
+      ->clear('overlay_color')
+      ->clear('message_style')
+      ->save();
+    $this->drupalGet('/admin/content');
+    $this->assertSession()->elementExists('css', 'body[data-gin-overlay="light"][data-gin-messages="gin"]');
+    $this->drupalGet('/admin/appearance/settings/gin');
+    $this->assertSession()->fieldValueEquals('overlay_color', 'light');
+    $this->assertSession()->fieldValueEquals('message_style', 'gin');
+
+    $this->config('gin.settings')
+      ->set('overlay_color', 'purple"><script>alert(1)</script>')
+      ->set('message_style', 'unknown')
+      ->save();
+    $this->drupalGet('/admin/content');
+    $this->assertSession()->elementExists('css', 'body[data-gin-overlay="light"][data-gin-messages="gin"]');
+    $this->assertSession()->responseNotContains('<script>alert(1)</script>');
+  }
+
+  /**
+   * Tests per-user overrides of the Overlay color and Message style settings.
+   *
+   * @see https://git.drupalcode.org/project/gin/-/work_items/3598654
+   */
+  public function testOverlayAndMessageStyleUserSettings(): void {
+    $this->config('gin.settings')->set('show_user_theme_settings', TRUE)->save();
+
+    $user1 = $this->drupalCreateUser(['access administration pages']);
+    $this->drupalLogin($user1);
+    $this->drupalGet($user1->toUrl('edit-form'));
+    $this->submitForm([
+      'enable_user_settings' => TRUE,
+      'overlay_color' => 'dark',
+      'message_style' => 'drupal',
+    ], 'Save');
+    $this->drupalGet($user1->toUrl('edit-form'));
+    $this->assertSession()->fieldValueEquals('overlay_color', 'dark');
+    $this->assertSession()->fieldValueEquals('message_style', 'drupal');
+    $this->drupalGet('/admin/config');
+    $this->assertSession()->elementExists('css', 'body[data-gin-overlay="dark"][data-gin-messages="drupal"]');
+
+    // Other users keep the site settings.
+    $this->drupalLogin($this->rootUser);
+    $this->drupalGet('/admin/config');
+    $this->assertSession()->elementExists('css', 'body[data-gin-overlay="light"][data-gin-messages="gin"]');
+  }
+
+  /**
    * Tests that a WebP logo can be uploaded.
    *
    * @see https://www.drupal.org/project/gin/issues/3508555

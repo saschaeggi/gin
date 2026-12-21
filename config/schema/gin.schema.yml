@@ -39,6 +39,12 @@ gin.settings:
     sticky_action_buttons:
       type: boolean
       label: 'Sticky action buttons'
+    overlay_color:
+      type: string
+      label: 'Overlay color'
+    message_style:
+      type: string
+      label: 'Message style'
     third_party_settings:
       type: mapping
       label: 'Third party settings'

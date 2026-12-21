@@ -203,12 +203,12 @@ body[data-meta-sidebar=closed] .layout-region-node-secondary {
   height: 100%;
   opacity: 0;
   visibility: hidden;
-  background: var(--gin-bg-layer2);
+  background: var(--gin-overlay-bg, var(--gin-bg-layer2));
 }
 
 body[data-meta-sidebar=open] :is(#extra-specificity-hack, [data-drupal-admin-styles]) .meta-sidebar__overlay,
 body[data-meta-sidebar=open] .meta-sidebar__overlay {
-  opacity: .9;
+  opacity: var(--gin-overlay-opacity, .9);
   visibility: visible;
 }
 

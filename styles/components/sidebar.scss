@@ -165,10 +165,10 @@ body[data-meta-sidebar=open] {
     height: 100%;
     opacity: 0;
     visibility: hidden;
-    background: var(--gin-bg-layer2);
+    background: var(--gin-overlay-bg, var(--gin-bg-layer2));
 
     body[data-meta-sidebar=open] & {
-      opacity: .9;
+      opacity: var(--gin-overlay-opacity, .9);
       visibility: visible;
     }
 

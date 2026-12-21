@@ -7,6 +7,8 @@ logo:
   use_default: true
 high_contrast_mode: false
 layout_density: 'default'
+overlay_color: 'light'
+message_style: 'gin'
 show_description_toggle: false
 show_user_theme_settings: false
 sticky_action_buttons: false

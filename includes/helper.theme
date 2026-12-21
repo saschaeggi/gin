@@ -57,6 +57,8 @@ function _gin_user_form_submit(&$form, FormStateInterface $form_state) {
       'focus_color' => $form_state->getValue('focus_color'),
       'high_contrast_mode' => (bool) $form_state->getValue('high_contrast_mode'),
       'layout_density' => $form_state->getValue('layout_density'),
+      'overlay_color' => $form_state->getValue('overlay_color'),
+      'message_style' => $form_state->getValue('message_style'),
       'show_description_toggle' => $form_state->getValue('show_description_toggle'),
       'sticky_action_buttons' => $form_state->getValue('sticky_action_buttons'),
     ];

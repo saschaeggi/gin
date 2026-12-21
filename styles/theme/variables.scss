@@ -223,6 +223,17 @@
   }
 }
 
+// Overlay color behind dialogs and the mobile sidebar.
+:root {
+  --gin-overlay-bg: var(--gin-bg-layer2);
+  --gin-overlay-opacity: .9;
+}
+
+[data-gin-overlay=dark] {
+  --gin-overlay-bg: #000;
+  --gin-overlay-opacity: .7;
+}
+
 .gin--dark-mode {
    // Text
    --gin-color-title: #fff;
