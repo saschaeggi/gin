@@ -10,7 +10,7 @@
       // Tables with new position-sticky enabled.
       once('ginTableHeaderSticky', 'table.position-sticky, table.sticky-header', context).forEach(el => {
         this.updateTableHeader(el);
-        this.showTableHeaderOnInit();
+        this.showTableHeaderOnInit(el);
 
         // Resize observer.
         const debouncedUpdate = Drupal.debounce(() => this.updateTableHeader(el), 150);
@@ -28,8 +28,21 @@
         });
       });
     },
-    showTableHeaderOnInit: function () {
-      const tableHeader = document.querySelector('.gin--sticky-table-header');
+    // Each sticky table's own floating header clone is rendered as the
+    // immediately preceding sibling of its ".gin-table-scroll-wrapper"
+    // (see templates/views/views-view-table.html.twig and
+    // templates/dataset/table.html.twig). Resolve it from the table being
+    // processed instead of querying the document, so pages with more than
+    // one sticky table each get their own header instead of all of them
+    // fighting over whichever one `document.querySelector()` happens to
+    // return first.
+    getTableHeader: function (el) {
+      const wrapper = el.closest('.gin-table-scroll-wrapper');
+      const tableHeader = wrapper && wrapper.previousElementSibling;
+      return tableHeader && tableHeader.classList.contains('gin--sticky-table-header') ? tableHeader : null;
+    },
+    showTableHeaderOnInit: function (el) {
+      const tableHeader = this.getTableHeader(el);
       if (!tableHeader) { return; }
 
       tableHeader.hidden = false;
@@ -40,7 +53,7 @@
       document.body.style.overflowX = 'hidden';
     },
     updateTableHeader: function (el) {
-      const tableHeader = document.querySelector('.gin--sticky-table-header');
+      const tableHeader = this.getTableHeader(el);
       if (!tableHeader) { return; }
 
       const offset = el.classList.contains('sticky-enabled') ? -7 : 1;
