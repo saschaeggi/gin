@@ -12,9 +12,10 @@
       const secondaryAction = el.querySelector(".secondary-action"), dropMenu = el.querySelector(".dropbutton__items");
       if (!secondaryAction || !dropMenu) return;
       const toolbarTotalHeight = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gin-toolbar-y-offset")) || 0) + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gin-toolbar-height")) || 0), boundingRect = secondaryAction.getBoundingClientRect(), spaceBelow = window.innerHeight - boundingRect.bottom, halfVh = Math.floor(window.innerHeight / 2), upperBound = el.closest("form") || document.querySelector("#block-gin-content") || document.body, upperTop = Math.max(upperBound.getBoundingClientRect().top, 0), effectiveSpaceAbove = Math.max(boundingRect.top - upperTop, 0);
-      dropMenu.style.position = "absolute", dropMenu.style.overflowY = "auto", spaceBelow >= effectiveSpaceAbove ? (dropMenu.style.top = "100%", 
-      dropMenu.style.bottom = "auto", dropMenu.style.maxHeight = `${Math.max(spaceBelow - 32, 120)}px`) : (dropMenu.style.top = "auto", 
-      dropMenu.style.bottom = "100%", dropMenu.style.maxHeight = Math.max(Math.min(effectiveSpaceAbove, halfVh), 0) - toolbarTotalHeight + "px");
+      dropMenu.style.overflowY = "auto";
+      const maxHeightBelow = Math.max(spaceBelow - 32, 120), maxHeightAbove = Math.max(Math.min(effectiveSpaceAbove, halfVh), 0) - toolbarTotalHeight, openUp = spaceBelow < effectiveSpaceAbove;
+      dropMenu.style.maxHeight = `${openUp ? maxHeightAbove : maxHeightBelow}px`, CSS.supports("anchor-name", "--a") ? dropMenu.classList.toggle("is-upward", openUp) : (dropMenu.style.position = "absolute", 
+      dropMenu.style.top = openUp ? "auto" : "100%", dropMenu.style.bottom = openUp ? "100%" : "auto");
     }
   };
 })(Drupal, once);

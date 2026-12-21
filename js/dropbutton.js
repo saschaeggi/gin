@@ -38,18 +38,23 @@
       const upperTop = Math.max(upperBound.getBoundingClientRect().top, 0);
       const effectiveSpaceAbove = Math.max(boundingRect.top - upperTop, 0);
 
-      dropMenu.style.position = 'absolute';
       dropMenu.style.overflowY = 'auto';
 
-      if (spaceBelow >= effectiveSpaceAbove) {
-        dropMenu.style.top = '100%';
-        dropMenu.style.bottom = 'auto';
-        dropMenu.style.maxHeight = `${Math.max(spaceBelow - gap, 120)}px`;
-      } else {
-        dropMenu.style.top = 'auto';
-        dropMenu.style.bottom = '100%';
-        dropMenu.style.maxHeight = `${Math.max(Math.min(effectiveSpaceAbove, halfVh), 0) - toolbarTotalHeight}px`;
+      const maxHeightBelow = Math.max(spaceBelow - gap, 120);
+      const maxHeightAbove = Math.max(Math.min(effectiveSpaceAbove, halfVh), 0) - toolbarTotalHeight;
+      const openUp = spaceBelow < effectiveSpaceAbove;
+      dropMenu.style.maxHeight = `${openUp ? maxHeightAbove : maxHeightBelow}px`;
+
+      // With CSS anchor positioning the menu is placed by CSS; only tell it
+      // which side to open on (#3593543).
+      if (CSS.supports('anchor-name', '--a')) {
+        dropMenu.classList.toggle('is-upward', openUp);
+        return;
       }
+
+      dropMenu.style.position = 'absolute';
+      dropMenu.style.top = openUp ? 'auto' : '100%';
+      dropMenu.style.bottom = openUp ? '100%' : 'auto';
     },
   };
 })(Drupal, once);

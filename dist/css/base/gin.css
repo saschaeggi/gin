@@ -1498,10 +1498,16 @@ button.link:active,
   margin-block-start: calc(var(--gin-spacing-xs) * -1);
 }
 
-:where(*) .gin-table-scroll-wrapper:has(.dropbutton-wrapper.open), :where(*) .gin-table-scroll-wrapper:has(.chosen-container.chosen-with-drop),
-:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-table-scroll-wrapper:has(.dropbutton-wrapper.open),
+:where(*) .gin-table-scroll-wrapper:has(.chosen-container.chosen-with-drop),
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-table-scroll-wrapper:has(.chosen-container.chosen-with-drop) {
   overflow: visible;
+}
+
+@supports not (anchor-name: --a) {
+  :where(*) .gin-table-scroll-wrapper:has(.dropbutton-wrapper.open),
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-table-scroll-wrapper:has(.dropbutton-wrapper.open) {
+    overflow: visible;
+  }
 }
 
 :where(*) table.gin--sticky-table-header,
@@ -3179,6 +3185,13 @@ button.link:active,
   background-color: transparent;
 }
 
+@supports (anchor-scope: --a) {
+  :where(*) .dropbutton-wrapper,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton-wrapper {
+    anchor-scope: --gin-dropbutton;
+  }
+}
+
 :where(*):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton-widget,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton-widget {
   z-index: 502;
@@ -3211,6 +3224,18 @@ button.link:active,
   background-color: transparent;
   border: 0 none !important;
   border-radius: 0 !important;
+}
+
+.dropbutton-wrapper.open :where(*) .dropbutton,
+.dropbutton-wrapper.open :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton {
+  anchor-name: --gin-dropbutton;
+}
+
+@supports (anchor-scope: --a) {
+  .dropbutton-wrapper :where(*) .dropbutton,
+  .dropbutton-wrapper :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton {
+    anchor-name: --gin-dropbutton;
+  }
 }
 
 .gin--dark-mode :where(*) .dropbutton,
@@ -3293,6 +3318,7 @@ button.link:active,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items {
   position: absolute;
   inset-inline-end: 0;
+  z-index: 5;
   list-style: none;
   padding: .5em;
   margin: 0;
@@ -3307,6 +3333,34 @@ button.link:active,
 .paragraphs-dropbutton-wrapper :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items {
   inset-inline-start: 0;
   inset-inline-end: auto;
+}
+
+@supports (anchor-name: --a) {
+  :where(*) .dropbutton .dropbutton__items,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items {
+    position: fixed;
+    inset: auto;
+    position-anchor: --gin-dropbutton;
+    position-area: block-end span-inline-start;
+    position-visibility: anchors-visible;
+  }
+
+  :where(*) .dropbutton .dropbutton__items.is-upward,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items.is-upward {
+    position-area: block-start span-inline-start;
+  }
+
+  .node-form :where(*) .dropbutton .dropbutton__items, .paragraphs-dropbutton-wrapper :where(*) .dropbutton .dropbutton__items,
+  .node-form :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items,
+  .paragraphs-dropbutton-wrapper :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items {
+    position-area: block-end span-inline-end;
+  }
+
+  .node-form :where(*) .dropbutton .dropbutton__items.is-upward, .paragraphs-dropbutton-wrapper :where(*) .dropbutton .dropbutton__items.is-upward,
+  .node-form :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items.is-upward,
+  .paragraphs-dropbutton-wrapper :is(#extra-specificity-hack, [data-drupal-admin-styles]) .dropbutton .dropbutton__items.is-upward {
+    position-area: block-start span-inline-end;
+  }
 }
 
 @media (forced-colors: active) {

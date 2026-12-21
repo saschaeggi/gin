@@ -6,9 +6,16 @@
   -webkit-overflow-scrolling: touch;
   margin-block-start: calc(var(--gin-spacing-xs) * -1);
 
-  &:has(.dropbutton-wrapper.open),
   &:has(.chosen-container.chosen-with-drop) {
     overflow: visible;
+  }
+
+  // Browsers without anchor positioning need the wrapper to stop clipping
+  // an open dropbutton menu. Others position the menu with anchors (#3593543).
+  @supports not (anchor-name: --a) {
+    &:has(.dropbutton-wrapper.open) {
+      overflow: visible;
+    }
   }
 }
 

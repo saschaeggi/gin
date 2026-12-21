@@ -3,6 +3,12 @@
   background-color: transparent;
 }
 
+@supports (anchor-scope: --a) {
+  .dropbutton-wrapper {
+    anchor-scope: --gin-dropbutton;
+  }
+}
+
 // Overlay the dropdown button on top of the sticky header and main toolbar
 @include html-context('html.js') {
   .dropbutton-wrapper.open {
@@ -37,6 +43,20 @@
       background-color: transparent;
       border: 0 none !important;
       border-radius: 0 !important;
+    }
+  }
+
+  // Anchor for the dropdown menu (#3593543).
+  .dropbutton-wrapper.open & {
+    anchor-name: --gin-dropbutton;
+  }
+
+  // Where anchor-scope is supported, keep the anchor name on closed
+  // menus too, so the menu doesn't jump while it closes. Each wrapper
+  // scopes the name, so every menu finds its own button.
+  @supports (anchor-scope: --a) {
+    .dropbutton-wrapper & {
+      anchor-name: --gin-dropbutton;
     }
   }
 
@@ -100,6 +120,7 @@
   .dropbutton__items {
     position: absolute;
     inset-inline-end: 0;
+    z-index: 5;
     list-style: none;
     padding: .5em;
     margin: 0;
@@ -112,6 +133,34 @@
     .paragraphs-dropbutton-wrapper & {
       inset-inline-start: 0;
       inset-inline-end: auto;
+    }
+
+    // Use anchor positioning so the menu can leave scroll containers such as
+    // .gin-table-scroll-wrapper without changing their overflow (#3593543).
+    // Browsers without support keep the absolute positioning above.
+    // dropbutton.js adds .is-upward when there is more room above the button.
+    // CSS position-try-fallbacks is not used: Chrome checks the space from
+    // the top of the document instead of the viewport on scrolled pages.
+    @supports (anchor-name: --a) {
+      position: fixed;
+      inset: auto;
+      position-anchor: --gin-dropbutton;
+      position-area: block-end span-inline-start;
+      // Hide the menu when its button is scrolled out of the table.
+      position-visibility: anchors-visible;
+
+      &.is-upward {
+        position-area: block-start span-inline-start;
+      }
+
+      .node-form &,
+      .paragraphs-dropbutton-wrapper & {
+        position-area: block-end span-inline-end;
+
+        &.is-upward {
+          position-area: block-start span-inline-end;
+        }
+      }
     }
 
     @media (forced-colors: active) {
