@@ -85,6 +85,14 @@ class GinContentFormHelper implements ContainerInjectionInterface {
       return FALSE;
     }
 
+    // A rebuild of the same form, such as a confirmation step, can come
+    // without actions. Drop the actions kept from the previous build: their
+    // #groups still point at the form groups that the rebuild cleared.
+    $form_actions = _gin_form_actions();
+    if (($form_actions['#gin_form_id'] ?? NULL) === $form_id) {
+      _gin_form_actions([]);
+    }
+
     // Save form types and behaviors.
     $use_sticky_action_buttons = $this->stickyActionButtons($form, $form_state, $form_id);
     $is_content_form = $this->isContentForm($form, $form_state, $form_id);
@@ -323,6 +331,9 @@ class GinContentFormHelper implements ContainerInjectionInterface {
       unset($form['gin_sticky_actions']['more_actions']);
     }
 
+    if (isset($form['gin_sticky_actions'])) {
+      $form['gin_sticky_actions']['#gin_form_id'] = $form['#form_id'];
+    }
     _gin_form_actions($form['gin_sticky_actions'] ?? NULL);
     unset($form['gin_sticky_actions']);
 
