@@ -62,4 +62,19 @@ final class GinLibrariesTest extends KernelTestBase {
     $this->assertContains('core/drupal', $libraries);
   }
 
+  /**
+   * Tests that libraries calling Drupal.debounce() pull in its dependencies.
+   *
+   * @see https://git.drupalcode.org/project/gin/-/work_items/3598647
+   */
+  #[TestWith(['gin/sidebar'])]
+  #[TestWith(['gin/tableheader'])]
+  public function testDebounceLibraryDependencies(string $library): void {
+    $libraries = $this->container->get('library.dependency_resolver')
+      ->getLibrariesWithDependencies([$library]);
+
+    $this->assertContains('core/drupal', $libraries);
+    $this->assertContains('core/drupal.debounce', $libraries);
+  }
+
 }

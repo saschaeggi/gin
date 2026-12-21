@@ -251,6 +251,8 @@ sidebar:
   js:
     dist/js/sidebar.js: { minified: false }
   dependencies:
+    - core/drupal
+    - core/drupal.debounce
     - core/once
 
 settings:
@@ -272,6 +274,8 @@ tableheader:
   js:
     dist/js/tableheader.js: { minified: false }
   dependencies:
+    - core/drupal
+    - core/drupal.debounce
     - core/once
     - gin/scrollsync
 
