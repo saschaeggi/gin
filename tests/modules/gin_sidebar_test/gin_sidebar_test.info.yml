@@ -1,0 +1,6 @@
+name: 'Gin sidebar test'
+type: module
+description: 'Turns the entity_test form into a Gin content form with test elements for the sidebar.'
+package: Testing
+hidden: true
+core_version_requirement: ^11.2
