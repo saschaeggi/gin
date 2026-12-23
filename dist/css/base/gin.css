@@ -3675,6 +3675,29 @@ button.link:active,
   overflow: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :where(*):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__items,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__items {
+    transform: scale(.95);
+  }
+
+  :where(*):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton__items,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton__items {
+    transform-origin: top;
+    transition: opacity var(--gin-transition-fast), transform var(--gin-transition-fast);
+  }
+
+  :where(*):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton__items.is-upward,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper.open .dropbutton__items.is-upward {
+    transform-origin: bottom;
+  }
+}
+
+:where(*):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__items :is(a, input, .button),
+:is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__items :is(a, input, .button) {
+  transition: none;
+}
+
 :where(*):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__item:first-of-type ~ .dropbutton__items,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]):is(html.js, html.js *) .dropbutton-wrapper:not(.open) .dropbutton__item:first-of-type ~ .dropbutton__items {
   display: none;

@@ -14,8 +14,9 @@
       const toolbarTotalHeight = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gin-toolbar-y-offset")) || 0) + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gin-toolbar-height")) || 0), boundingRect = secondaryAction.getBoundingClientRect(), spaceBelow = window.innerHeight - boundingRect.bottom, halfVh = Math.floor(window.innerHeight / 2), upperBound = el.closest("form") || document.querySelector("#block-gin-content") || document.body, upperTop = Math.max(upperBound.getBoundingClientRect().top, 0), effectiveSpaceAbove = Math.max(boundingRect.top - upperTop, 0);
       dropMenu.style.overflowY = "auto";
       const maxHeightBelow = Math.max(spaceBelow - 32, 120), maxHeightAbove = Math.max(Math.min(effectiveSpaceAbove, halfVh), 0) - toolbarTotalHeight, openUp = spaceBelow < effectiveSpaceAbove;
-      dropMenu.style.maxHeight = `${openUp ? maxHeightAbove : maxHeightBelow}px`, CSS.supports("anchor-name", "--a") ? dropMenu.classList.toggle("is-upward", openUp) : (dropMenu.style.position = "absolute", 
-      dropMenu.style.top = openUp ? "auto" : "100%", dropMenu.style.bottom = openUp ? "100%" : "auto");
+      dropMenu.style.maxHeight = `${openUp ? maxHeightAbove : maxHeightBelow}px`, dropMenu.classList.toggle("is-upward", openUp), 
+      CSS.supports("anchor-name", "--a") || (dropMenu.style.position = "absolute", dropMenu.style.top = openUp ? "auto" : "100%", 
+      dropMenu.style.bottom = openUp ? "100%" : "auto");
     }
   };
 })(Drupal, once);

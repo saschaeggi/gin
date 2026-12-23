@@ -45,10 +45,12 @@
       const openUp = spaceBelow < effectiveSpaceAbove;
       dropMenu.style.maxHeight = `${openUp ? maxHeightAbove : maxHeightBelow}px`;
 
-      // With CSS anchor positioning the menu is placed by CSS; only tell it
-      // which side to open on (#3593543).
+      // Tell the CSS which side the menu opens on, for its position with
+      // anchor positioning (#3593543) and the origin of its opening animation.
+      dropMenu.classList.toggle('is-upward', openUp);
+
+      // With CSS anchor positioning the menu is placed by CSS.
       if (CSS.supports('anchor-name', '--a')) {
-        dropMenu.classList.toggle('is-upward', openUp);
         return;
       }
 

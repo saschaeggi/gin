@@ -302,6 +302,30 @@
     overflow: auto;
   }
 
+  // Fade and scale the panel in when it opens. Closing stays instant: the
+  // open-only stacking and anchoring are gone as soon as .open is removed, so
+  // a fading panel would be cut off, and its items could still take focus.
+  @media (prefers-reduced-motion: no-preference) {
+    .dropbutton-wrapper:not(.open) .dropbutton__items {
+      transform: scale(.95);
+    }
+
+    .dropbutton-wrapper.open .dropbutton__items {
+      transform-origin: top;
+      transition: opacity var(--gin-transition-fast), transform var(--gin-transition-fast);
+
+      &.is-upward {
+        transform-origin: bottom;
+      }
+    }
+  }
+
+  // The links' general transition covers visibility, which would keep them
+  // visible and focusable for a moment after the panel closes.
+  .dropbutton-wrapper:not(.open) .dropbutton__items :is(a, input, .button) {
+    transition: none;
+  }
+
   .dropbutton-wrapper:not(.open) .dropbutton__item:first-of-type ~ .dropbutton__items {
     display: none;
   }
