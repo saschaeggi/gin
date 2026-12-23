@@ -1,0 +1,67 @@
+:where(*) .gin-sticky-form-actions .field--name-moderation-state .form-item--moderation-state-0-value,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .form-item--moderation-state-0-value {
+  display: flex;
+  align-items: center;
+  margin-inline-end: 1rem;
+}
+
+:where(*) .gin-sticky-form-actions .field--name-moderation-state .form-item--moderation-state-0-value .form-item__label,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .form-item--moderation-state-0-value .form-item__label {
+  margin-block: 0;
+  margin-inline-end: 1rem;
+}
+
+:where(*) .gin-sticky-form-actions .field--name-moderation-state .form-item--moderation-state-0-value input,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .form-item--moderation-state-0-value input {
+  max-width: 15rem;
+}
+
+:where(*) .gin-sticky-form-actions .field--name-moderation-state .form-item--moderation-state-0-value .form-item__description,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .form-item--moderation-state-0-value .form-item__description {
+  display: none;
+}
+
+:where(*) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state {
+  display: flex;
+  margin-inline-end: .5rem;
+}
+
+:where(*) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-current,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-current {
+  display: none;
+}
+
+:where(*) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-current .form-item__label,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-current .form-item__label {
+  margin-block: 0;
+}
+
+:where(*) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-state,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-state {
+  text-align: end;
+}
+
+@media (min-width: 48em) {
+  :where(*) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state {
+    align-items: center;
+  }
+
+  :where(*) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-current,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-current {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    margin-block: 0;
+    margin-inline-end: 1rem;
+    font-size: var(--gin-font-size-s);
+    color: var(--gin-color-text);
+  }
+
+  :where(*) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-state,
+  :is(#extra-specificity-hack, [data-drupal-admin-styles]) .gin-sticky-form-actions .field--name-moderation-state .gin--moderation-state .form-item--moderation-state-0-state {
+    margin: 0;
+  }
+}
+

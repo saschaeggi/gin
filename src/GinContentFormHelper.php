@@ -162,6 +162,25 @@ class GinContentFormHelper implements ContainerInjectionInterface {
         if ($widget_type === 'checkbox') {
           $form['status']['#group'] = 'status';
         }
+
+        if (isset($form['moderation_state']['widget'][0])) {
+          $form['#attached']['library'][] = 'gin/content_moderation';
+
+          // Move the moderation state into the status container.
+          $form['moderation_state']['#group'] = 'status';
+
+          // The sticky bar renders outside the form, so link every input of
+          // the widget back to it.
+          $form['moderation_state']['#gin_form_html_id'] = $form['#id'];
+          $form['moderation_state']['#after_build'][] = [self::class, 'moderationStateAfterBuild'];
+
+          $form['moderation_state']['widget'][0]['#attributes']['class'][] = 'gin--moderation-state';
+
+          // Keep the select label for screen readers only.
+          if (isset($form['moderation_state']['widget'][0]['state'])) {
+            $form['moderation_state']['widget'][0]['state']['#title_display'] = 'invisible';
+          }
+        }
       }
 
       // Helper item to move focus to sticky header.
@@ -262,6 +281,39 @@ class GinContentFormHelper implements ContainerInjectionInterface {
       unset($form['meta']['author']);
     }
 
+  }
+
+  /**
+   * Links moderation state inputs to the form they were moved out of.
+   *
+   * @param array $element
+   *   The moderation state element.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
+   *
+   * @return array
+   *   The element.
+   */
+  public static function moderationStateAfterBuild(array $element, FormStateInterface $form_state): array {
+    self::setFormAttribute($element, $element['#gin_form_html_id']);
+    return $element;
+  }
+
+  /**
+   * Sets the form attribute on an element's inputs, recursively.
+   *
+   * @param array $element
+   *   The built element.
+   * @param string $form_id
+   *   The HTML ID of the form.
+   */
+  protected static function setFormAttribute(array &$element, string $form_id): void {
+    if (!empty($element['#input'])) {
+      $element['#attributes']['form'] = $form_id;
+    }
+    foreach (Element::children($element) as $key) {
+      self::setFormAttribute($element[$key], $form_id);
+    }
   }
 
   /**

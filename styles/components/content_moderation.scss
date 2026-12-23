@@ -1,0 +1,62 @@
+// Match the specificity of the form styles in gin.css.
+:where(*),
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) {
+  .gin-sticky-form-actions .field--name-moderation-state {
+    // Text field widget.
+    .form-item--moderation-state-0-value {
+      display: flex;
+      align-items: center;
+      margin-inline-end: 1rem;
+
+      .form-item__label {
+        margin-block: 0;
+        margin-inline-end: 1rem;
+      }
+
+      input {
+        max-width: 15rem;
+      }
+
+      // Hidden until there is a better solution.
+      .form-item__description {
+        display: none;
+      }
+    }
+
+    // Moderation state widget.
+    .gin--moderation-state {
+      display: flex;
+      margin-inline-end: 0.5rem;
+
+      .form-item--moderation-state-0-current {
+        display: none;
+
+        .form-item__label {
+          margin-block: 0;
+        }
+      }
+
+      .form-item--moderation-state-0-state {
+        text-align: end;
+      }
+
+      @include mq(small) {
+        align-items: center;
+
+        .form-item--moderation-state-0-current {
+          display: flex;
+          flex-wrap: wrap;
+          flex-direction: column;
+          margin-block: 0;
+          margin-inline-end: 1rem;
+          font-size: var(--gin-font-size-s);
+          color: var(--gin-color-text);
+        }
+
+        .form-item--moderation-state-0-state {
+          margin: 0;
+        }
+      }
+    }
+  }
+}
