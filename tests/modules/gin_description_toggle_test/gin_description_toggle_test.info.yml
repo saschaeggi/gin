@@ -1,0 +1,6 @@
+name: 'Gin description toggle test'
+type: module
+description: 'Puts a multi-value field into a details group with its own description.'
+package: Testing
+hidden: true
+core_version_requirement: ^11.2

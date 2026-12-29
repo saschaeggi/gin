@@ -8,6 +8,10 @@
 # Gin still supports the classic toolbar, so its tests install these modules.
 %^The module '(shortcut|toolbar)' is deprecated%
 
+# The description toggle tests need a text field with a summary, which Drupal
+# 11.5 moved to the deprecated text_with_summary module.
+%^The module 'text_with_summary' is deprecated%
+
 # Removing the CSS weights changes the stylesheet order; follow-up.
 %^Setting a custom weight for CSS files is deprecated in drupal:11\.5\.0%
 
